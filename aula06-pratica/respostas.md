@@ -109,16 +109,71 @@ c) Com a nota 8.0, o JSON mostrou `"media":8`, sem o `.0`. O JSON só tem o tipo
 ### Saídas
 <!-- curl.exe -i de /tabuada/7, /tabuada/sete, /idade/2005 e /boas-vindas-turma -->
 ```
-(cole aqui a saída do terminal)
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-cache, private
+Date: Wed, 25 Nov 2026 22:51:01 GMT
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IjU0N3RXWjBra05CSUs0OTRmY0hUamc9PSIsInZhbHVlIjoiR0x4Mld6NE01b2M0QjZmM05EWDh1Q3Ztdlp3WDVxVDJsTWlONEdGd2NnZU83eVhJR01RVUJDZUhMb2FZRFczRTZVMXJuTXlpSk91LzRyaThzRnJDKzZFeG5IRmxTblhYTGF4V1JsSWV3K21FSmdQUWNhaEZ2aTZ2VmkvanlzUjgiLCJtYWMiOiJiZDI1NzBiYmU2YjI0YmNhNGYzYWY2OGU3ZDI2MTczYWJlOWRiYjg3OGUyYWExMjBkMWIyNTM0NTBhMTUxNzlhIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 00:51:01 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6IlBwdjZCUktLbFhwUjZNSU1JaG1XRHc9PSIsInZhbHVlIjoiUlp3Rm81YkJvaGZNTmg5RHUrQk81SnA3ODU0YVk0MXpGWmo0cU5FQk1aSEtjN2hxc0UrYmR5VjFaenM3c1dNaUl2K1gyK1h6WUlXeXk0RGVrckVDdmZoM0RhUXlSOXJ3UmhvR3dtTjFlb2VJN21meXFKcWh6RER5QjN4YmJRcDMiLCJtYWMiOiIyZTI1YTYwNmVjNzRlZDMxZjBhODBkMmJhMjFmNjE3NGE0MDY1ODkwNzYyYWJiZjFhYmJhOGI5ZjIzZjRlMzdkIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 00:51:01 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+7 x 1 = 7<br>7 x 2 = 14<br>7 x 3 = 21<br>7 x 4 = 28<br>7 x 5 = 35<br>7 x 6 = 42<br>7 x 7 = 49<br>7 x 8 = 56<br>7 x 9 = 63<br>7 x 10 = 70<br>
+
+
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Wed, 25 Nov 2026 22:52:02 GMT
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=eyJpdiI6Im5hZ1JYZXRsakJPeXJjRW5QRDdxZHc9PSIsInZhbHVlIjoiRGpvSCtKMnBxRzlybzBIQnRFMWN2empTM2hNSjBrM1dqUXVXZWdmTG10Z0FhNUxqYXVoRnhMemp5KzQ2MjJMZkovRkJmek9nT0xScTlwMFFMaDdSdnJkRkZVSWNOdzJEc0JkN1Q3Y0h0c0dIam9KcG95dlAzZWluamxMQ244VlQiLCJtYWMiOiJmZDUwYmY4OWZjMWQwMzk5N2M4ZDIxN2Q5ZjI3OTNlOTdiNmU5NmRjMDg4OTkxNDgxZTdlMDIzNTdjNzZjYTgxIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 00:52:02 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6ImdZR0dnSUIrSThwcUlEUGZta1l1YXc9PSIsInZhbHVlIjoiOFp1a2ROaHU5VjArVUY4VG9vQVg5N3F6U0hrVnJzcENBaVdaUXNNcm9tby94WFV0M1VZa0FvK3RSTk01UXo3ZjZ4Y21kbW5HSDlYclpNRWwxVDFIeWV0TUJrZ2pBQ0xXMk9YekFrd3VJUkJGVUd1QVE5KzdKTWJEUmNsb0RYeVgiLCJtYWMiOiIwNTI0NGVjMTg0ZGNmYWQ5NzY0MTIzZjA1YzhkZDQ2OGIzYjZhZDU5MGQwYzViOWMzYjg5YmEyNTI1YTE1N2QzIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 00:52:02 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+Página não encontrada
+
+
+
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-cache, private
+Date: Wed, 25 Nov 2026 22:52:48 GMT
+Set-Cookie: XSRF-TOKEN=eyJpdiI6Ilg3NlJUWFVGOE8rbHN3N1JqMHJqaHc9PSIsInZhbHVlIjoiTExET0V0YTI5ZUNEN2kyVTBtTTJobDhLNzM5MEZ4TnlxajVDRHVyOXdacUZrbTk0aGlVWWtTWmtsRHd6d0tDWDlmVFA2eEJrWUt2TTBLT2JBWmY0KzBsNTl1RU55UCsvTHQzMGNDWjJJMnhqWGp6WlVCYzdZeU5wdk5kemlDMjkiLCJtYWMiOiJlYjg5NWY5ZWEzM2Q3YzQ2NWI4MGU2YmY5ZWU4NjAxMjg3YTVlZWMwMzQ1YTFkMjY2Y2MxN2ExYzY4ZDhiZmFhIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 00:52:48 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6IlEwNjVtWkhiZVh6UXBHenUxMk51V3c9PSIsInZhbHVlIjoiQ3FZRXIrS3NEcWlQbjhRcFF6Uzl4TlVNZjNnQ21ONFAwM1BpOGIyUkgwdXM1azVvSUdNRWpIRVFqU1kzbVAvT0QwSUlPNy8zYnJjSDhYSFRiT0xPQnZqSS9XK25MN2JRK2FQTTYyb201OTcwd1ptVmp5clJkWmswczZtemVWaVkiLCJtYWMiOiJlYTIzN2Y5ZjFhZjI5NjRkY2YzNTRmNmMzNWU3ODU5Y2MwNDJhMTE0NGE2MGU2NjBhZGU5ZGZiOGRmNGNjMDY1IiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 00:52:48 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+Quem nasceu em 2005 tem ou vai fazer 21 anos em 2026.
+
+
+
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-cache, private
+Date: Wed, 25 Nov 2026 22:53:30 GMT
+Set-Cookie: XSRF-TOKEN=eyJpdiI6ImJKcVpUa2J2UzR4RUpMN0FqY3JJQWc9PSIsInZhbHVlIjoiM2lOVWN2cFAxYzJqVllKaTZDOHlkTzh4SEZvWEg2ZTIvSk9WU0FXTmJkdy85a3pCNy9VQU1VUjhoa1o1U0dZZ0dpVGt4VFZaNWdYZ3pGV1gxN041eEJXUXpseU84R3JKNlA1Zkh0RXdocVM3cVliamFyK3hlMkpHM1BQYW5iZDciLCJtYWMiOiI4YjZhZWRlMGI5ZGZlZDZmNWJlMWI2ZThmNmI2MTMxMTAxMGQ3YWU3NzQzMTQzZjE2MzBiZTFkMjFjZGQ0NTBlIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 00:53:30 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6IlQwMmZ1WE9pcFRDTHViQVQrT1FUcFE9PSIsInZhbHVlIjoiek1za3lOMEVJNG9EbjZyT04xa1ZpK3FqU1MyU1ZFWGpNamU2UUd0T2lBUGpVZDZSVVQvREF2Ylh6NHZubzR0U0xmWDRyNHl2MUxZSGN6ZzF1U0hqN252SlptY3VhbU4wSEwyMjRpL2NhQVBGWEtTVnlIZytMbUo4dHdneDlTdFUiLCJtYWMiOiJlYzYwOThmNTg1ZTkzNTY0ZDY5NzFmNGMxNzgzNGZhYmMxMDUwOTAwODdkZmM0M2EzZjYwYTgzOGUxMDQwMjUyIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 00:53:30 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+Bem-vinda, turma de ADS!
 ```
 
 ### Caminho da requisição
-_(ex.: GET /cardapio -> rota (web.php) -> CardapioController@index -> view cardapio -> HTML 200)_
+_GET /tabuada/7 -> rota (web.php) com whereNumber -> closure -> HTML 200_
+_GET /tabuada/sete -> rota (web.php) não casa (whereNumber barra) -> Route::fallback -> texto 404_
+
 
 ### Respostas
-a) _(responda aqui)_
-b) _(responda aqui)_
-c) _(responda aqui)_
+a) Apareceu a página "Página não encontrada", com status 404. Quem respondeu foi o `Route::fallback`, e não a rota da tabuada. A rota `/tabuada/{numero}` tem a restrição `whereNumber('numero')`, e "sete" não é número, então o Laravel considerou que essa rota não combina com o endereço. Como nenhuma outra rota combinou, caiu no fallback, que é a última do `web.php`.
+
+b) Sem o `whereNumber`, a rota passou a aceitar "sete" e a closure foi executada. Na primeira multiplicação (`"sete" * 1`) o PHP lançou um erro (`TypeError: Unsupported operand types: string * int`) e o Laravel mostrou a página de erro com status 500. Com a restrição, o valor inválido é barrado já na rota, e o usuário recebe um 404 simples, sem executar código que ia quebrar. Isso é melhor porque evita erro 500, protege a closure de entradas inválidas e não mostra detalhes internos da aplicação.
+
+c) O `?` em `{turma?}` torna o parâmetro opcional na URL: `/boas-vindas-turma` passa a ser aceito mesmo sem a turma. O valor padrão `= 'ADS'` na closure é o que usa quando a URL não traz nada. Sem o valor padrão, a rota continuou aceitando o endereço, mas a closure foi chamada sem argumento e deu erro (`ArgumentCountError: Too few arguments to function ...`, status 500). Ou seja, o `?` libera a URL, e o valor padrão garante que a função tenha o que usar.
 
 
 ## A04: Status e redirecionamentos
