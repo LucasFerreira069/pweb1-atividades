@@ -181,18 +181,96 @@ c) O `?` em `{turma?}` torna o parâmetro opcional na URL: `/boas-vindas-turma` 
 ### Saídas
 <!-- curl.exe -i de /admin, /em-breve, /loja e /produtos-antigos -->
 ```
-(cole aqui a saída do terminal)
+HTTP/1.1 403 Forbidden
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Wed, 25 Nov 2026 23:05:17 GMT
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IkhvTURHSkM1eDNqajlseUJ5L1pPYnc9PSIsInZhbHVlIjoiMjY4UEZIejRhalI4SVBkRythMU1ldDgxaGdrZmRjV1pDN3VreWVubTRpQUV0T0RSbkxJb21VMDYxdytNRVVocVpYdEdpQWV0Mk5ZYXdBRFVybWhuc2hUYUNrSzBoODNqSnFHS2VtczlFYzRjRzhqZmtSd0FpK1VsbUFTZFQxOGkiLCJtYWMiOiIzOTMyNzBmOGM5YTc5YjBlZWVkZThlYmRjNGRhNjk1NTYxNWE4MTc5ZGRiMGUyZWZlMzk4YTJhMmI1YjRhNjE1IiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 01:05:17 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6ImtBTGZXMW15ZXM4bGZ4M3VsanhDVVE9PSIsInZhbHVlIjoiZlFCaFc1eW1lNzJnZUduT1hCR09XMjg2a2x2em1sdkxCbkNjUlF0Nklwdm1YSm5EQzRCMXczOEhjRXh6d3Q4WVVYbVRSaitPS1dNdWl5SkhMQXJNcHhrSDIyNzBybFVPVHpPcUxJa1RKSmx4RFV1aDNYZkl5MG1kVmQ0TWIzVkEiLCJtYWMiOiI5N2YwM2E5Y2JmOTEwZWRjOGU0MDYyZmMzMTY4NDUzMjBlOWI3ZTU5MjBmMjQ4ZDJmZDA4OGRlN2U4MmIwZTRlIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 01:05:17 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+Área restrita
+
+
+
+HTTP/1.1 503 Service Unavailable
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Wed, 25 Nov 2026 23:05:27 GMT
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IktSZXRwLzlpTzhNbGRkbEd1eVowdUE9PSIsInZhbHVlIjoib0NVQURDd00yZ2V6blhiUWlrbWhXYWw5TlVManFIeUYxZUdWQ3RCOE8vcmJsSkhnV0pOUHhMTjhMQUM2a3dYVTZZNmdaRmdETE5CM3B5R1hjdVZaVlBoSjFJTlFKbHZVRG80TkI5RUZoNVRwc2VZSU9rRDZTSWdHTHhlanpwbloiLCJtYWMiOiI4YTljYTU4MjlmZDJhMzAyOWMwMGMxZGIwNWIxOWNkNDE1Nzk3ZDFkZWFhNWM5ODZmZWRmNzRkNGM1MWEzZGY3IiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 01:05:27 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6Ikd4LzRMbFVrS1c0bkJEUW1Vd3dhcEE9PSIsInZhbHVlIjoidG4xMkIvTm9Cb1U1cmc3RkFFbnhkTkJQc2ZoQ2x2emF5VEs4Kzh5RjQ4c0RheHFGZm5DTlQwV2NNTTRwUVRxNjREekgvdEcxUm10Q21WdFVrd0IwbTFxWHA2NGQxYkFHOHhEQnFVRGhYYnpXVk94TC9Hc0d5TS9wWXJQMzJZZ1IiLCJtYWMiOiIwYzI0YmUwMjRjZTMxYzIxOTI2NDU5MTE2OWRlYjcwNTFmYTQ2NDI1ZTYxMWVjYWI5NDcyNGY4NDhlYjEzZjY4IiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 01:05:27 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+Página em construção
+
+
+
+HTTP/1.1 302 Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Wed, 25 Nov 2026 23:05:34 GMT
+Location: /feira                                   <-- destino do redirecionamento 302
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=eyJpdiI6ImJHc092ZzdsTDU3cFo4SkU5NDNsTHc9PSIsInZhbHVlIjoiZGl5L1VvdmxMODZIY2RQMFRpRTliTmV6MWtId0UzdHMxdW9XUVNpemNjOXRxaDFLUVpmUVNTNm5tcUc4bkcrOEZNS0N3cEc3SHo4N2tpa1RQOUUvSmFOWDcyVmVTRGRMQ1hPWFhaVHdwWFl2SGxZeFd5cmpHR2Q5Q293WW9NVzgiLCJtYWMiOiI2YTI0NTZjMmM3NzRlZjQ2ZGJjNmYwODViMDdkY2I3NzlhMGIxMmJkNzljYTQ1MTBlNjFkMzY0OGZlNGNmNWU2IiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 01:05:34 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6Ii9ndW5rbHNETjZGeWl0bk8zaHV3Nmc9PSIsInZhbHVlIjoicFhMdEpGRmQ1Y1R0eEpOd0tVcnc4T2dFbFdsV3NobWFhUm5xaWEraHN0TmJaUWZJbkgyQmJWYkoyNzRjQlJ2d1dFZjhZZE41TlFYUCs1bXFTVnlaclo2SnM3endqYi9WRXg3Y0xYdUF1Y01BRjVIbzdZWFhhZ0h5S1BaZTFxRW8iLCJtYWMiOiJkOTA3YjA2MTEyOWEzYmQyMTZhYWMzN2RiNmI2MDc1N2I3Nzc1MTA1ODE2ZmQxZjE4OGQ3ZDQ2ODIxMzlhYTEzIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 01:05:34 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="refresh" content="0;url='/feira'" />
+
+        <title>Redirecting to /feira</title>
+    </head>
+    <body>
+        Redirecting to <a href="/feira">/feira</a>.
+    </body>
+</html>
+
+
+HTTP/1.1 301 Moved Permanently
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Date: Wed, 25 Nov 2026 23:05:46 GMT
+Location: /produtos                             <-- destino do redirecionamento 301
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=eyJpdiI6Ik8vaW55UkR3akZsK0FyZXRCUVNXN2c9PSIsInZhbHVlIjoidzhIQTBkUnhZWXZnNmlMd0FCU1RsNGR4dWNPbEwvY1l3Yi9yZUdxUGV1bkdXOFVndjFrY1NNNlQxcHZwWm9oWU04cHo5cmZpbjl6dXN3eEtVV3JiVnh5cEc3VUgvc3BYYThJYUZzeWlrYUw4UVUvK25HUE5qdVBWMFk1TGxRQnoiLCJtYWMiOiJjZDRiYjdmMTJmZGVmYzg2OGNiNTU3OTJkMGRmZWY5OWY1Yzg1Y2I0Mjk5N2IzNzkwNTcwMjUwMzVjMDVjNzZlIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 01:05:46 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6Im5zS2lwcmw3bXB5UmdTMmIzS25hZkE9PSIsInZhbHVlIjoiVGVjTWIvMkJBQlB1d3BpL2pDWVJBc0FhZTR2N09BT1kxOXNHSllRUWhHTzRMMk0zQi9xbXJ4c1BMYi93MnYySGFSdE1TaTlPdm5CUEkxOG5wcWpHV01pQjRZRHRqT2VXbnN6U1kzME82SEFrczA2S0k2VW5kZ0MxMXV6TG96YXQiLCJtYWMiOiIzZjQ4MDNlMGFmNDU2OWFlNDNjMTQ5ZmRlNmQ2MTExNDRiNzczN2E2YzhmMzU4MTQzNjAzMTZlNDdmOGI0MDFjIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 01:05:46 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="refresh" content="0;url='/produtos'" />
+
+        <title>Redirecting to /produtos</title>
+    </head>
+    <body>
+        Redirecting to <a href="/produtos">/produtos</a>.
+    </body>
+</html>
 ```
 
 ### Caminho da requisição
-_(ex.: GET /cardapio -> rota (web.php) -> CardapioController@index -> view cardapio -> HTML 200)_
+_GET /admin -> rota (web.php) -> closure -> texto "Área restrita" com status 403_
+_GET /loja -> rota (web.php) com Route::redirect -> resposta 302 com `Location: /feira` -> o navegador faz GET /feira -> Route::fallback -> 404_
+
 
 ### Respostas
-a) _(responda aqui)_
-b) _(responda aqui)_
-c) _(responda aqui)_
-d) _(responda aqui)_
+a) Saídas dos quatro `curl.exe -i` acima. `/admin` respondeu `403 Forbidden` com o texto "Área restrita". `/em-breve` respondeu `503 Service Unavailable` com "Página em construção". `/loja` respondeu `302 Found` com a linha `Location: /feira`. `/produtos-antigos` respondeu `301 Moved Permanently` com a linha `Location: /produtos`. Nos dois redirecionamentos, a linha `Location` indica para onde o navegador deve ir em seguida.
 
+b) Eu abriria o F12 no navegador, na aba Network, e recarregaria `/admin`: a requisição aparece com o status 403 em vermelho e um ícone de erro. Também dá para mostrar com `curl.exe -i http://127.0.0.1:8000/admin`, cuja primeira linha é `HTTP/1.1 403 Forbidden`. A página parece normal porque o navegador exibe o corpo da resposta ("Área restrita") mesmo quando o status é de erro. Quem decide se foi erro é o código de status, e não o texto que aparece na tela.
+
+c) O navegador fez duas requisições: a primeira para `/loja`, que respondeu 302, e a segunda para `/feira`, que ele pediu sozinho seguindo o `Location` (e que deu 404, porque essa rota não existe). Isso aparece na aba Network, com `loja` (302) e `feira` (404). O `curl.exe -i` mostrou só uma porque ele não segue redirecionamentos por padrão (só faria isso com `-L`): ele mostra apenas a primeira resposta, com o 302 e o `Location`.
+
+d) Usa-se 301 quando a mudança é definitiva: o endereço antigo nunca mais vai voltar, e navegadores e buscadores guardam isso e passam a usar o endereço novo. Exemplo da Feira Digital: `/produtos-antigos` foi substituída para sempre por `/produtos`. Usa-se 302 quando a mudança é temporária e o endereço original deve continuar valendo depois. Exemplo: durante um evento, `/loja` leva para `/feira`, e quando o evento acabar o `/loja` volta ao normal.
 
 ## A05: O cardápio da feira
 
