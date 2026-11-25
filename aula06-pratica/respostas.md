@@ -62,16 +62,46 @@ c) GET /cartao -> rota (web.php) -> closure -> HTML 200. Ficaram de fora o contr
 ### Saídas
 <!-- curl.exe -i de /perfil-json e de /perfil-criado -->
 ```
-(cole aqui a saída do terminal)
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Wed, 25 Nov 2026 22:37:05 GMT
+Content-Type: application/json
+Set-Cookie: XSRF-TOKEN=eyJpdiI6Ilk3Q29WM09UVUJhdndENkVaWE9rQnc9PSIsInZhbHVlIjoieWJFVzdNdDNVOHNKYXhMblBnckVDSGhPNkgxT0tNVVRtVjArY01JNSt3OWR2a1Y4c1FVbTFRcE9TcDFpOGNsODlnUEhpM0FXZVQxYjd3SHVKNzBXRHVwRXdRaWhMRk5VeEtMWndlRkJMVGo5VnF0b3RPRDMyNk9sVXBjWXQ5bzUiLCJtYWMiOiJhNzgxZWQ4ZDc2NWI5N2VkYjk2OWVhZmMwM2ZiNjk2N2IwMWY0MjM3OWY1MDcxZmE2Y2E4NWRkMDM2OTk4NTNjIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 00:37:05 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6IlVtcjk1SldRN01lVVdnVlFnOFNoRXc9PSIsInZhbHVlIjoiNDdFSHRoTEY0dVdlaGVMWXArOWdpVTkvNDJnTGw3d1FySzJZV1VCcjdKQWpjZHpvVWZhanNsUTVSUmhkTEorOEJhOExVQ2xsQzh6WlBtZUc0cEloV0wzVGsrVytVK2lUYmQwZ3dabmZXZzREMlhrdDE1dkR4MkRVM2liM25IcEEiLCJtYWMiOiJlMWQzNDI1ZWEzYWE0ZDViODU5MjE0ZmEzY2QzMzEyOWJjNDRjZGM0OTIzMTE4ODBkMzNhNGVhMzUzNWVhZjVhIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 00:37:05 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+{"nome":"Lucas Ferreira da Silva Filho","semestre":4,"media":8.5,"bolsista":false,"disciplinas":["Programa\u00e7\u00e3o Web I","Ci\u00eancia de Dados","An\u00e1lise e Projeto de Sistemas","Educa\u00e7\u00e3o F\u00edsica","Gest\u00e3o de projetos","Programa\u00e7\u00e3o para Dispositivos m\u00f3veis"],"endereco":{"cidade":"Boa Viagem","uf":"CE"}}
+
+
+
+perfil-criado:
+
+HTTP/1.1 201 Created
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Wed, 25 Nov 2026 22:38:06 GMT
+Content-Type: application/json
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IkZIaG5zdzlmMHlWcm5IRWE1dmd0MkE9PSIsInZhbHVlIjoiVVk5dXJxTnJwZjh6MmxOV0g1MnBRcndYY0NGZmtBSTNzaldscUlDamdhSTJzRjhUOCt2Yjk3VXl6TDFFMVgwQlhCQnJDYWhveFNxVEJJTW50aVBjT29ZcXRsZ0Iwb0lqZGluc0o2dHBtcEoyclJHZU5aeGJ1cXhFRVY1N1hpUnEiLCJtYWMiOiI3MDM4OTgyODc2ZjAwNWE0YTY5YmM5MTI5ZjQzNDBkYThlOGVlMjVhZjg4YzRiZjgxODQzNWE4ZGQwNjE0NGUwIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 00:38:06 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6IjFOUGRNODdXT1NTOEdkODlRdzQ2SUE9PSIsInZhbHVlIjoiOWpyWU9uZlNEczdweDlzMERsTFhtWURabjZJcVJzd3hmdEREMUh5ZHJQYm1naTUzTDJ4S3ZTYlN2T2ErbzE4ZktXTFRPUTZWK3FJbWpaRXNES1QyMWtHb0x0SFoweU55RC9Rb2Z3SUR6NE5jaFUydS94QVF6cU5uVFpWKzNYVTUiLCJtYWMiOiI1ODRmM2M2ZDkzNzMwMTA1OGFhMTEzZDkyY2Y2MTU5ZDMzMGFlOWNhOTMwZmQ1OWIwMGI2NjUwZDkyOTQ4NzJlIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 00:38:06 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+{"nome":"Lucas Ferreira da Silva Filho","semestre":4,"media":7,"bolsista":false,"disciplinas":["Programa\u00e7\u00e3o Web I","Ci\u00eancia de Dados","An\u00e1lise e Projeto de Sistemas","Educa\u00e7\u00e3o F\u00edsica","Gest\u00e3o de projetos","Programa\u00e7\u00e3o para Dispositivos m\u00f3veis"],"endereco":{"cidade":"Boa Viagem","uf":"CE"}}
 ```
 
 ### Caminho da requisição
-_(ex.: GET /cardapio -> rota (web.php) -> CardapioController@index -> view cardapio -> HTML 200)_
+_GET /perfil-json -> rota (web.php) -> closure devolve array -> Laravel converte em JSON -> JSON 200_
+_GET /perfil-criado -> rota (web.php) -> closure com response()->json(..., 201) -> JSON 201_
+
 
 ### Respostas
-a) _(responda aqui)_
-b) _(responda aqui)_
-c) _(responda aqui)_
+a) A diferença está na primeira linha: `/perfil-json` respondeu `HTTP/1.1 200 OK` e `/perfil-criado` respondeu `HTTP/1.1 201 Created`. O corpo é o mesmo JSON. Quando a closure devolve só o array, o Laravel converte para JSON com o status padrão 200. Com `response()->json([...], 201)` eu escolho o status, e 201 significa que algo foi criado.
+
+b) O `false` do PHP virou o literal `false` do JSON, sem aspas, porque continua sendo booleano e não texto. O array de disciplinas virou lista `[ ]`, porque tem índices numéricos em sequência (0, 1, 2...). O array de endereço virou objeto `{ }`, porque é associativo, com chaves de texto (`cidade` e `uf`), e no JSON um conjunto de pares chave/valor é um objeto.
+
+c) Com a nota 8.0, o JSON mostrou `"media":8`, sem o `.0`. O JSON só tem o tipo número, sem separar inteiro de decimal, e o PHP por padrão tira o zero final ao converter. O 8.5 continua `8.5` porque a parte decimal é diferente de zero.
 
 
 ## A03: Tabuada e idade
