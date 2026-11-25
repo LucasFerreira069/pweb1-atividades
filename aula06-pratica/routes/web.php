@@ -19,7 +19,92 @@ Route::get('/produtos/{id}', [ProdutoController::class, 'show'])
     ->whereNumber('id')
     ->name('produtos.show');
 
+Route::get('/meu-nome', function () {
+    return 'Meu nome é Lucas Ferreira da Silva Filho e estudo ADS no IFCE.';
+});
+
+Route::get('/cartao', function () {
+    return '
+        <h2>Lucas Ferreira da Silva Filho</h2>
+        <p>4º semestre de ADS no IFCE</p>
+        <ul>
+            <li>Jogos</li>
+            <li>Esportes</li>
+            <li>Tecnologia</li>
+        </ul>
+    ';
+});
+
+Route::get('/perfil-json', function () {
+    return [
+        'nome' => 'Lucas Ferreira da Silva Filho',
+        'semestre' => 4,
+        'media' => 8.0,
+        'bolsista' => false,
+        'disciplinas' => ['Programação Web I', 'Ciência de Dados', 'Análise e Projeto de Sistemas', 'Educação Física', 'Gestão de projetos', 'Programação para Dispositivos móveis'],
+        'endereco' => ['cidade' => 'Boa Viagem', 'uf' => 'CE'],
+    ];
+});
+
+Route::get('/perfil-criado', function () {
+    return response()->json([
+        'nome' => 'Lucas Ferreira da Silva Filho',
+        'semestre' => 4,
+        'media' => 8.5,
+        'bolsista' => false,
+        'disciplinas' => ['Programação Web I', 'Ciência de Dados', 'Análise e Projeto de Sistemas', 'Educação Física', 'Gestão de projetos', 'Programação para Dispositivos móveis'],
+        'endereco' => ['cidade' => 'Boa Viagem', 'uf' => 'CE'],
+    ], 201);
+});
+
+
+Route::get('/tabuada/{numero}', function ($numero) {
+    $saida = '';
+
+    for ($i = 1; $i <= 10; $i++) {
+        $saida .= "$numero x $i = " . ($numero * $i) . '<br>';
+    }
+
+    return $saida;
+})->whereNumber('numero');
+
+Route::get('/idade/{ano}', function ($ano) {
+    $anoAtual = date('Y');
+    $idade = $anoAtual - $ano;
+
+    return "Quem nasceu em $ano tem ou vai fazer $idade anos em $anoAtual.";
+})->whereNumber('ano');
+
+Route::get('/boas-vindas-turma/{turma?}', function ($turma = 'ADS') {
+    return "Bem-vinda, turma de $turma!";
+});
+
+
+Route::get('/admin', function () {
+    return response('Área restrita', 403);
+});
+
+Route::get('/em-breve', function () {
+    return response('Página em construção', 503);
+});
+
+Route::redirect('/loja', '/feira');
+
+Route::permanentRedirect('/produtos-antigos', '/produtos');
+
+
+Route::get('/cardapio', function () {
+    $pratos = [
+        ['nome' => '<b>Panelada</b>', 'preco' => 20.0],
+        ['nome' => 'Baião de dois', 'preco' => 18.0],
+        ['nome' => 'Tapioca de queijo', 'preco' => 8.5],
+        ['nome' => 'Cuscuz com ovo', 'preco' => 7.0],
+    ];
+
+    return view('cardapio', ['pratos' => $pratos]);
+})->name('cardapio');
+
+
 Route::fallback(function () {
     return response('Página não encontrada', 404);
 });
-
