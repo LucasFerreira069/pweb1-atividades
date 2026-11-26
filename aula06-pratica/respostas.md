@@ -544,33 +544,176 @@ d) A página que o usuário vê é a mesma, mas o código fica mais organizado. 
 ### Saídas
 <!-- curl.exe -i de /produtos/categoria/doces, /produtos/categoria/frutas e /produtos/categoria/123 -->
 ```
-(cole aqui a saída do terminal)
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-cache, private
+Date: Thu, 26 Nov 2026 20:57:41 GMT
+Set-Cookie: XSRF-TOKEN=eyJpdiI6InlTelgrR2ZDMXkwRERnY09Lb09nV0E9PSIsInZhbHVlIjoieDcySVB5V0xhLzJ4MU1lcTRacjZZMGFlekdxYVYyaUtmbUpvanprU2h6SzJlREdJUWZqNjJ2QmtvS2dZTnYvSWlYOW0zYVRHQndCUnlFTjZ0RWVNQWZTcmxzR3llMVNMWVJXTmlMcHMyeWczVURzVGpxbnA3d1phTy8vZ1dFVFUiLCJtYWMiOiI1OTEyMWYxYjc5MjQxMDJiNmE2YzMwOGVkNWI1OGFjNDllM2FkOGJhYWJiYWJjYjNhNzA5YTFmMDhjNjFmOTViIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 22:57:41 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6InRONmpHbHlvTGRXcWJiMEpNN0wxTXc9PSIsInZhbHVlIjoiK1YyZmt5eG5zNkorSlJKQUFmSEpsUWRNeWV3N08wZTZsZjBwK3k1ZHRwalJ1QVpMK0tKazBaa1JseDFtSVRCMURRT1lJSWdSQmh3QmMyeDZaUlpqRWc5M3J6aVJLVUNSSmtVSmFPWnVsSjRaenU0Yy9UTmllNmZXcTFOWmM2bXoiLCJtYWMiOiIyMDc2Njg3Njk2YzIzMjNiNWViMjNlOThmMTgzMGJjMTYyYWFiYTAzNGY2ZjJkZDI5YmEzNjhkNzlmYzI1ZDQzIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 22:57:41 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos | Feira Digital</title>
+</head>
+<body>
+    <nav>
+    <a href="http://127.0.0.1:8000">Início</a> |
+    <a href="http://127.0.0.1:8000/produtos">Produtos</a> |
+    <a href="http://127.0.0.1:8000/cardapio">Cardápio</a> |
+    <a href="http://127.0.0.1:8000/quem-somos">Sobre</a> |
+    <a href="http://127.0.0.1:8000/fale-conosco">Contato</a>
+</nav>
+
+    <main>
+            <h1>Produtos</h1>
+
+    <ul>
+                    <li>
+                <a href="http://127.0.0.1:8000/produtos/2">Doce de leite</a>
+                - R$ 12,50
+                                    <strong>Esgotado</strong>
+                            </li>
+                    <li>
+                <a href="http://127.0.0.1:8000/produtos/4">Rapadura</a>
+                - R$ 6,00
+                                    (20 em estoque)
+                            </li>
+            </ul>
+    </main>
+</body>
+</html>
+
+
+
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+date: Thu, 26 Nov 2026 20:57:52 GMT
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=eyJpdiI6Ik9rd3hrenB6RHZwNVZCYlhnZjFQUVE9PSIsInZhbHVlIjoidmFDVE1nYXVlenNTdVJzeE80Zkg4cmdTTUU4NHJBc2tjdFJrTC90azJQM3ZBZHQyOFY2b2MxeUVTNUhCM3E4RXRqWVhKWHpHUTNHS1hYZkc4emdNbEpSek1TR0dLMXVxMkxyWlBlYkN1RmlQY2JYMjkyOEdwYWREckdpRVVtNlYiLCJtYWMiOiIzNjcwNjBjOTY5NTMyOTk3NWE4YWU4OWMzZGYwOTJjM2EyNzIxNDVhYjUxYjc4NzE4NjMwNzZmODcwMDU4Zjg2IiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 22:57:52 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6IkN3RGYzRGtOelc2RHc5RkhWT1djQmc9PSIsInZhbHVlIjoibmk2b3c1aWlreHRvWnE4cGhSV0lpNWo2SWlLUm9UQU16VjEzYk9kanJvd2U3UGRlR3hqdUZ5UWNGVnA5cUhGQ25wN2k2eXlKT2ZiTnl1TmpEaXphV21jYndqQ0xFK0JMcGRBdEgvbERlMm81SThON3pCZE9VbW5FY0FpQmVLNWgiLCJtYWMiOiI5OTZlMDJhY2QxNWFjZmU3NTNjNGEwODgxNjQwNmU3MTQ5NmQ2ZTFlODlhMjg3NmFkNzhkM2RiZmU0MTNiZGMwIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 22:57:52 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Not Found</title>
+
+        <style>
+            /*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */html{line-height:1.15;-webkit-text-size-adjust:100%}body{margin:0}a{background-color:transparent}code{font-family:monospace,monospace;font-size:1em}[hidden]{display:none}html{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;line-height:1.5}*,:after,:before{box-sizing:border-box;border:0 solid #e2e8f0}a{color:inherit;text-decoration:inherit}code{font-family:Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}svg,video{display:block;vertical-align:middle}video{max-width:100%;height:auto}.bg-white{--bg-opacity:1;background-color:#fff;background-color:rgba(255,255,255,var(--bg-opacity))}.bg-gray-100{--bg-opacity:1;background-color:#f7fafc;background-color:rgba(247,250,252,var(--bg-opacity))}.border-gray-200{--border-opacity:1;border-color:#edf2f7;border-color:rgba(237,242,247,var(--border-opacity))}.border-gray-400{--border-opacity:1;border-color:#cbd5e0;border-color:rgba(203,213,224,var(--border-opacity))}.border-t{border-top-width:1px}.border-r{border-right-width:1px}.flex{display:flex}.grid{display:grid}.hidden{display:none}.items-center{align-items:center}.justify-center{justify-content:center}.font-semibold{font-weight:600}.h-5{height:1.25rem}.h-8{height:2rem}.h-16{height:4rem}.text-sm{font-size:.875rem}.text-lg{font-size:1.125rem}.leading-7{line-height:1.75rem}.mx-auto{margin-left:auto;margin-right:auto}.ml-1{margin-left:.25rem}.mt-2{margin-top:.5rem}.mr-2{margin-right:.5rem}.ml-2{margin-left:.5rem}.mt-4{margin-top:1rem}.ml-4{margin-left:1rem}.mt-8{margin-top:2rem}.ml-12{margin-left:3rem}.-mt-px{margin-top:-1px}.max-w-xl{max-width:36rem}.max-w-6xl{max-width:72rem}.min-h-screen{min-height:100vh}.overflow-hidden{overflow:hidden}.p-6{padding:1.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.pt-8{padding-top:2rem}.fixed{position:fixed}.relative{position:relative}.top-0{top:0}.right-0{right:0}.shadow{box-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px 0 rgba(0,0,0,.06)}.text-center{text-align:center}.text-gray-200{--text-opacity:1;color:#edf2f7;color:rgba(237,242,247,var(--text-opacity))}.text-gray-300{--text-opacity:1;color:#e2e8f0;color:rgba(226,232,240,var(--text-opacity))}.text-gray-400{--text-opacity:1;color:#cbd5e0;color:rgba(203,213,224,var(--text-opacity))}.text-gray-500{--text-opacity:1;color:#a0aec0;color:rgba(160,174,192,var(--text-opacity))}.text-gray-600{--text-opacity:1;color:#718096;color:rgba(113,128,150,var(--text-opacity))}.text-gray-700{--text-opacity:1;color:#4a5568;color:rgba(74,85,104,var(--text-opacity))}.text-gray-900{--text-opacity:1;color:#1a202c;color:rgba(26,32,44,var(--text-opacity))}.uppercase{text-transform:uppercase}.underline{text-decoration:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.tracking-wider{letter-spacing:.05em}.w-5{width:1.25rem}.w-8{width:2rem}.w-auto{width:auto}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}@-webkit-keyframes spin{0%{transform:rotate(0deg)}to{transform:rotate(1turn)}}@keyframes spin{0%{transform:rotate(0deg)}to{transform:rotate(1turn)}}@-webkit-keyframes ping{0%{transform:scale(1);opacity:1}75%,to{transform:scale(2);opacity:0}}@keyframes ping{0%{transform:scale(1);opacity:1}75%,to{transform:scale(2);opacity:0}}@-webkit-keyframes pulse{0%,to{opacity:1}50%{opacity:.5}}@keyframes pulse{0%,to{opacity:1}50%{opacity:.5}}@-webkit-keyframes bounce{0%,to{transform:translateY(-25%);-webkit-animation-timing-function:cubic-bezier(.8,0,1,1);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:translateY(0);-webkit-animation-timing-function:cubic-bezier(0,0,.2,1);animation-timing-function:cubic-bezier(0,0,.2,1)}}@keyframes bounce{0%,to{transform:translateY(-25%);-webkit-animation-timing-function:cubic-bezier(.8,0,1,1);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:translateY(0);-webkit-animation-timing-function:cubic-bezier(0,0,.2,1);animation-timing-function:cubic-bezier(0,0,.2,1)}}@media (min-width:640px){.sm\:rounded-lg{border-radius:.5rem}.sm\:block{display:block}.sm\:items-center{align-items:center}.sm\:justify-start{justify-content:flex-start}.sm\:justify-between{justify-content:space-between}.sm\:h-20{height:5rem}.sm\:ml-0{margin-left:0}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pt-0{padding-top:0}.sm\:text-left{text-align:left}.sm\:text-right{text-align:right}}@media (min-width:768px){.md\:border-t-0{border-top-width:0}.md\:border-l{border-left-width:1px}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1024px){.lg\:px-8{padding-left:2rem;padding-right:2rem}}@media (prefers-color-scheme:dark){.dark\:bg-gray-800{--bg-opacity:1;background-color:#2d3748;background-color:rgba(45,55,72,var(--bg-opacity))}.dark\:bg-gray-900{--bg-opacity:1;background-color:#1a202c;background-color:rgba(26,32,44,var(--bg-opacity))}.dark\:border-gray-700{--border-opacity:1;border-color:#4a5568;border-color:rgba(74,85,104,var(--border-opacity))}.dark\:text-white{--text-opacity:1;color:#fff;color:rgba(255,255,255,var(--text-opacity))}.dark\:text-gray-300 { --text-opacity: 1; color: #e2e8f0; color: rgba(226,232,240,var(--text-opacity)) }}
+        </style>
+
+        <style>
+            body {
+                font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            }
+        </style>
+    </head>
+    <body class="antialiased bg-white text-black">
+        <div class="relative flex items-top justify-center min-h-screen bg-white text-black sm:items-center sm:pt-0" role="main">
+            <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
+                <div class="flex items-center pt-8 sm:justify-start sm:pt-0">
+                    <h1 class="px-4 text-lg text-black border-r border-gray-400">
+                        404                    </h1>
+
+                    <div class="ml-4 text-lg text-black">
+                        Not Found                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
+
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Thu, 26 Nov 2026 20:58:02 GMT
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IkNHamYvR1l0VVhvb3dMUjNDeUhqdXc9PSIsInZhbHVlIjoiV1dpKzVYMElJWWdjU2dST3hZTk1CTS9CTjJiVSs1YllYeG5temRBcUJEcEZFanNRcWozV3FlREUxcllsQTlNK3VKcll2NldGQ2tMUENvcm1wdjZYeWVlRHc4WEZidGNNUng3RTRPYXBvelpsNk05cFJ6Q1NxbDB1eUxXTTQ4Um0iLCJtYWMiOiIyNWMyZTJhYWNlZGE4NWY3ZmM3M2ZhMTRlMDY0ZmJiY2FlOWMxNzJhZmM4MTc0MDZkMzFhM2M3OWE0MjI2ZDMzIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 22:58:02 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6InVIQkRWRk5JOExKL1VZWnhKMnlTZkE9PSIsInZhbHVlIjoiOWhxQjg2cjZ6ajdxY0tuUEdvakRoaFA4aitGV1h2QUZLbXZ0WHBXdlpnODVnVDhZTGNpZkRub0l6OWtlazV4VHBVUFJwWlBXTlRkUE5GUy9MbWRSMzdCdm5remFnVFZZSXFSMjQreUI5dXQ4Y1VaaHVNK0NGT1dkNkJMb3dPTTYiLCJtYWMiOiJkNmJmNWQxMjRlZjE2ODgxMGQ3MDQ5ZGE5MzM3MDY2NDZhMGVmMTQxNTExYzliNzgxYzQ2MTAxMDMyMzBhNTA2IiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 22:58:02 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+Página não encontrada
+
 ```
 
 ### Caminho da requisição
-_(ex.: GET /cardapio -> rota (web.php) -> CardapioController@index -> view cardapio -> HTML 200)_
+_GET /produtos/categoria/doces -> rota (web.php, com whereAlpha) -> ProdutoController@categoria -> view produtos.index -> HTML 200_
+
 
 ### Respostas
-a) _(responda aqui)_
-b) _(responda aqui)_
-c) _(responda aqui)_
+a) Em `/produtos/categoria/frutas`, quem respondeu 404 foi o **controller**. O `frutas` só tem letras, então passou pelo `whereAlpha`, a rota casou e o método `categoria()` foi executado. Como o `array_filter` não encontrou nenhum produto dessa categoria, ele chamou `abort(404)`, e a página que apareceu foi a padrão do Laravel ("404 | Not Found"). Em `/produtos/categoria/123`, quem respondeu foi o **`Route::fallback`**. O `123` não é só letras, então a restrição `whereAlpha` barrou a rota, nenhuma rota casou, o controller nem foi executado, e a página que apareceu foi "Página não encontrada".
 
+b) O `route('produtos.show', $id)` usa a chave do array como id do produto na URL. Como o `array_filter` mantém as chaves originais (o Doce de leite continua com a chave 2 e a Rapadura com a 4), os links da lista filtrada apontam para `/produtos/2` e `/produtos/4`, que são os produtos certos. Se as chaves fossem reiniciadas (0, 1, ...), os links apontariam para `/produtos/0` e `/produtos/1`, que são produtos errados ou nem existem.
+
+c) A view `produtos.index` só precisa receber uma variável `$produtos` com um array de produtos (a chave é o id e o valor são os dados do produto). Ela não sabe de onde esse array veio. O método `index()` manda a lista completa e o método `categoria()` manda a lista filtrada, ambos com `view('produtos.index', ['produtos' => ...])`. Como a estrutura dos dados é a mesma, a mesma view serve aos dois, e eu não preciso duplicar o HTML.
 
 ## A09: Um produto em JSON
 
 ### Saídas
 <!-- curl.exe -i de um produto que existe, de um que não existe e de /produtos/abc/json -->
 ```
-(cole aqui a saída do terminal)
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Thu, 26 Nov 2026 21:12:42 GMT
+Content-Type: application/json
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IjNOU2hPZGtvV3JWK0tXNDFOS0lUNVE9PSIsInZhbHVlIjoiMTlFeHR5d3hzOWNscW01ZDJyZE5aanlHV0dzV2FyQzJLUDhoQlAyejBLaEg4VzV5Tkx5b0gvSHBCc1lxS29ScDdKQVowNHhudmVJeW4wdGpFdVZrRGsvR1k5U1VpRU5ZbTRZdzR2SkhkVVdPcTcrSjJUMFhUOTZQeWtMNmd2Q04iLCJtYWMiOiI4NzkxYmEyM2JmMDAyNTY5Mjg1ZmUwNGNhOTUxNzViZmU2OWU0MmY2YTkwNTUxOWEzYWIxMTBjZDVmZjU1MzQ0IiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 23:12:42 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6IlNRbVlORG5jK01SMjhoYmdEN2xFemc9PSIsInZhbHVlIjoiT2E5S2lJdFJoQXVDdXVPK0llbUt5Tk5oaUw0dXAzVkxvSDhNK0RTRVh2eVE0d1N2dDd6YkNFWUhCZUw0K2E4d3pGNkdTM01IbnhlU2NWa2dkMzlGcUFONzE4cXpWKzVnZzlwSVBqQjRuTmZpOEc5UVZhM2IvRzZnRmdvN0liMEwiLCJtYWMiOiI0YzM4ZTdjYTQzOTY4NThiOTMxMjkwZDhhZTE4MzQ3Y2U2Y2FiMWFlYzQ0OTVmZjk0MWE1NTljM2ZkZjA3ZDY4IiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 23:12:42 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+{"id":2,"nome":"Doce de leite","preco":12.5,"categoria":"doces","estoque":0}
+
+
+
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Thu, 26 Nov 2026 21:13:21 GMT
+Content-Type: application/json
+Set-Cookie: XSRF-TOKEN=eyJpdiI6ImhkRGh4RnluR1VLVzhuTjR2dlJ4dHc9PSIsInZhbHVlIjoiUmpISE5yRTl2dCtDQlZDTkFrd2tFS2kxM2VlcHIvQ0lXN1pWeCtDVVJTYXVtcjI2NmoxeFF3RW4rS3l3OXVyL3EwWkMreUl6bkM2Vjk0Y3BjVEE0cCtjTkVVSC9UVFU1TCs5Tm9ST1Q0M0k2dDZZVzRMejFiS0Z5WVd3OWp0OW4iLCJtYWMiOiI0YmFmZjc0OTNlOTMxNzVkMTNlYzY5MGIxNjcxZDU1YzkwYThmNDdiOGJlZjFmZTQwMDZkMDE2MjM2NjdiYzA4IiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 23:13:21 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6IkJ4N2NEUU1uTm9HdmhHNmw0SXVqQVE9PSIsInZhbHVlIjoiRTZZbGdBZ1ZGY2FJcnRXcDlQRjJGT01GY3VZTFJzRkQ2SGw1L1NaUmRPQ0xhTXhSK3o0OE93UVg5TGF5eWdyb29ra3o1TU9aWVJNaHVkN2ZhWVdJNUJSV1pwZVBrbWdMNlh4eWQyWW5XcVNHMkxrL1NCaGpiRHNGcDBFOG9VV2wiLCJtYWMiOiJmNjlkNDRlMDM5Y2MxYjJhYWQzN2RlODI2NjJlZmYxNTg4OWQ3OTc5M2UwMzhlYTVmNDU0MjZhMDE3OWVkMTFlIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 23:13:21 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+{"erro":"Produto 99 n\u00e3o encontrado"}
+
+
+
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Thu, 26 Nov 2026 21:13:30 GMT
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=eyJpdiI6ImdpUWpjbmdEWmdEa0kwa0c3QkRHbXc9PSIsInZhbHVlIjoiWkx3QVNGdHJ3UUsvZUU2cFgrZDZZZ2lRMHZyQUlQNkxjdTFoK0JKRUUyTFFRZGtkMFF0STRjUFM2TThiSHhGalRORUVzYzZuWU50aVRZejdrNUhtbnN2ZmhKMExhLzBmNHQ4dGNDVUpTZ00vQnhFSWtXR1l6WWxKZDl2aEFZUHAiLCJtYWMiOiIzZjAwNzE2OTE5MzE3MTg1NmQxOWE5MWUyMGY3MDdjNTgyN2U4MWVlYTU3ZjEzZTVhODQ5NDk1Yzg5YWJjMTY3IiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 23:13:30 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6IlR4VWk3ZEFKWURZTWZjQ1h6ZGdWUlE9PSIsInZhbHVlIjoidWdmS3JJS2d1QmRTTXlOemdqRGQ2cGpNdDRYV2crbW1yU09ORzlweUNoaytoSkRZKy9Nd1MrWUpzNFdiSExIVHNGSGNYODBMSSthTUM3cHhpdXVTT2h0Q3IyTk1pTStNTmVQV2lxbWgrbmVwbEQvemhxVUVwWDByUTI0c3R3Wm0iLCJtYWMiOiI0ZmY5ZTZmNzgzYmY2Y2E2YjZmMDc1NWRmZjMwM2JmNWMzMGRlMDUyZDAxYjIxN2EwYWI3OGZlMWViMDMwYTRlIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 23:13:30 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+Página não encontrada
 ```
 
 ### Caminho da requisição
-_(ex.: GET /cardapio -> rota (web.php) -> CardapioController@index -> view cardapio -> HTML 200)_
+_GET /produtos/2/json -> rota (web.php, com whereNumber) -> ProdutoController@showJson -> JSON 200_
 
 ### Respostas
-a) _(responda aqui)_
-b) _(responda aqui)_
-c) _(responda aqui)_
+a) `/produtos/2/json` respondeu `200 OK` com `Content-Type: application/json` e o produto em JSON, com o campo `id`. `/produtos/99/json` respondeu `404 Not Found` também com `Content-Type: application/json` e o corpo `{"erro":"Produto 99 n\u00e3o encontrado"}`, montado por mim no controller (o `\u00e3` é o `ã` escrito no formato do JSON). Já `/produtos/abc/json` respondeu `404 Not Found` com `Content-Type: text/html; charset=utf-8` e o texto "Página não encontrada". Nesse caso o `abc` não é número, então a restrição `whereNumber` barrou a rota, o controller nem foi executado e quem respondeu foi o `Route::fallback`. Os dois são 404, mas o do item 3 é JSON com uma mensagem útil, e o do `abc` é um texto HTML genérico.
+
+b) Porque quem lê uma resposta JSON normalmente é um programa (um front-end em JavaScript, um app ou outra API) e não uma pessoa olhando a tela. Esse programa precisa receber o erro no mesmo formato das respostas de sucesso, para ler o campo `erro` e tratar o status 404. O `abort(404)` devolveria uma página de erro em HTML, que o programa teria dificuldade de interpretar.
+
+c) GET /produtos/2/json -> rota (web.php) com `whereNumber` -> ProdutoController@showJson -> JSON 200. A view ficou de fora porque a resposta é só dado, e não uma página: o controller devolve o array direto com `response()->json(...)`, sem passar pelo Blade, pelo layout ou pelo menu.
 
 
 ## A10: Inscrição de produtores
@@ -578,15 +721,75 @@ c) _(responda aqui)_
 ### Saídas
 <!-- mensagens de erro dos testes (a) e (b), mensagem de sucesso do teste (c), curl.exe -i do teste (d) -->
 ```
-(cole aqui a saída do terminal)
+mensagem de ero do teste a:
+The nome field is required.
+The email field is required.
+The produto field is required.
+The quantidade field is required.
+
+mensagem de erro do teste b:
+The quantidade field must be at least 1.
+The telefone field must be 11 digits
+
+
+mensagem de sucesso do teste c:
+Inscrição recebida: Lucas Ferreira vai trazer 2 de Doce de Leite.
+
+
+
+HTTP/1.1 419 unknown status
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+date: Thu, 26 Nov 2026 21:47:38 GMT
+Content-Type: text/html; charset=utf-8
+Set-Cookie: laravel-session=eyJpdiI6Ii9mK0RMb3ZaNEFSUUZHUksxZExrelE9PSIsInZhbHVlIjoiUlVMTHdxWDIya0VFZWtVV3ROdnQ5aXRJK2pDSVVVd0kxRHZYcHRIWEZEREpWZjc1NXZPbi9kTlJlaTBIQitFakdkd0Q5U2wzT01RaVdmSTdRZWMzSllPdHZFR3JITk9CK09ya09VOW5tUzdweXRoVmFjZ1k5NEI1Y3ZuTkM5aGYiLCJtYWMiOiIyYTRjYzIyOGYxNWY1ZWNlZjliMDVjZjMzMTgwY2Y1ZGFkOWZhZjE0MGZjOTJlODhkMTdhMzYzMzc4N2Q3YzNkIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 23:47:38 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Page Expired</title>
+
+        <style>
+            /*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */html{line-height:1.15;-webkit-text-size-adjust:100%}body{margin:0}a{background-color:transparent}code{font-family:monospace,monospace;font-size:1em}[hidden]{display:none}html{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;line-height:1.5}*,:after,:before{box-sizing:border-box;border:0 solid #e2e8f0}a{color:inherit;text-decoration:inherit}code{font-family:Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}svg,video{display:block;vertical-align:middle}video{max-width:100%;height:auto}.bg-white{--bg-opacity:1;background-color:#fff;background-color:rgba(255,255,255,var(--bg-opacity))}.bg-gray-100{--bg-opacity:1;background-color:#f7fafc;background-color:rgba(247,250,252,var(--bg-opacity))}.border-gray-200{--border-opacity:1;border-color:#edf2f7;border-color:rgba(237,242,247,var(--border-opacity))}.border-gray-400{--border-opacity:1;border-color:#cbd5e0;border-color:rgba(203,213,224,var(--border-opacity))}.border-t{border-top-width:1px}.border-r{border-right-width:1px}.flex{display:flex}.grid{display:grid}.hidden{display:none}.items-center{align-items:center}.justify-center{justify-content:center}.font-semibold{font-weight:600}.h-5{height:1.25rem}.h-8{height:2rem}.h-16{height:4rem}.text-sm{font-size:.875rem}.text-lg{font-size:1.125rem}.leading-7{line-height:1.75rem}.mx-auto{margin-left:auto;margin-right:auto}.ml-1{margin-left:.25rem}.mt-2{margin-top:.5rem}.mr-2{margin-right:.5rem}.ml-2{margin-left:.5rem}.mt-4{margin-top:1rem}.ml-4{margin-left:1rem}.mt-8{margin-top:2rem}.ml-12{margin-left:3rem}.-mt-px{margin-top:-1px}.max-w-xl{max-width:36rem}.max-w-6xl{max-width:72rem}.min-h-screen{min-height:100vh}.overflow-hidden{overflow:hidden}.p-6{padding:1.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.pt-8{padding-top:2rem}.fixed{position:fixed}.relative{position:relative}.top-0{top:0}.right-0{right:0}.shadow{box-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px 0 rgba(0,0,0,.06)}.text-center{text-align:center}.text-gray-200{--text-opacity:1;color:#edf2f7;color:rgba(237,242,247,var(--text-opacity))}.text-gray-300{--text-opacity:1;color:#e2e8f0;color:rgba(226,232,240,var(--text-opacity))}.text-gray-400{--text-opacity:1;color:#cbd5e0;color:rgba(203,213,224,var(--text-opacity))}.text-gray-500{--text-opacity:1;color:#a0aec0;color:rgba(160,174,192,var(--text-opacity))}.text-gray-600{--text-opacity:1;color:#718096;color:rgba(113,128,150,var(--text-opacity))}.text-gray-700{--text-opacity:1;color:#4a5568;color:rgba(74,85,104,var(--text-opacity))}.text-gray-900{--text-opacity:1;color:#1a202c;color:rgba(26,32,44,var(--text-opacity))}.uppercase{text-transform:uppercase}.underline{text-decoration:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.tracking-wider{letter-spacing:.05em}.w-5{width:1.25rem}.w-8{width:2rem}.w-auto{width:auto}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}@-webkit-keyframes spin{0%{transform:rotate(0deg)}to{transform:rotate(1turn)}}@keyframes spin{0%{transform:rotate(0deg)}to{transform:rotate(1turn)}}@-webkit-keyframes ping{0%{transform:scale(1);opacity:1}75%,to{transform:scale(2);opacity:0}}@keyframes ping{0%{transform:scale(1);opacity:1}75%,to{transform:scale(2);opacity:0}}@-webkit-keyframes pulse{0%,to{opacity:1}50%{opacity:.5}}@keyframes pulse{0%,to{opacity:1}50%{opacity:.5}}@-webkit-keyframes bounce{0%,to{transform:translateY(-25%);-webkit-animation-timing-function:cubic-bezier(.8,0,1,1);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:translateY(0);-webkit-animation-timing-function:cubic-bezier(0,0,.2,1);animation-timing-function:cubic-bezier(0,0,.2,1)}}@keyframes bounce{0%,to{transform:translateY(-25%);-webkit-animation-timing-function:cubic-bezier(.8,0,1,1);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:translateY(0);-webkit-animation-timing-function:cubic-bezier(0,0,.2,1);animation-timing-function:cubic-bezier(0,0,.2,1)}}@media (min-width:640px){.sm\:rounded-lg{border-radius:.5rem}.sm\:block{display:block}.sm\:items-center{align-items:center}.sm\:justify-start{justify-content:flex-start}.sm\:justify-between{justify-content:space-between}.sm\:h-20{height:5rem}.sm\:ml-0{margin-left:0}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pt-0{padding-top:0}.sm\:text-left{text-align:left}.sm\:text-right{text-align:right}}@media (min-width:768px){.md\:border-t-0{border-top-width:0}.md\:border-l{border-left-width:1px}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1024px){.lg\:px-8{padding-left:2rem;padding-right:2rem}}@media (prefers-color-scheme:dark){.dark\:bg-gray-800{--bg-opacity:1;background-color:#2d3748;background-color:rgba(45,55,72,var(--bg-opacity))}.dark\:bg-gray-900{--bg-opacity:1;background-color:#1a202c;background-color:rgba(26,32,44,var(--bg-opacity))}.dark\:border-gray-700{--border-opacity:1;border-color:#4a5568;border-color:rgba(74,85,104,var(--border-opacity))}.dark\:text-white{--text-opacity:1;color:#fff;color:rgba(255,255,255,var(--text-opacity))}.dark\:text-gray-300 { --text-opacity: 1; color: #e2e8f0; color: rgba(226,232,240,var(--text-opacity)) }}
+        </style>
+
+        <style>
+            body {
+                font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            }
+        </style>
+    </head>
+    <body class="antialiased bg-white text-black">
+        <div class="relative flex items-top justify-center min-h-screen bg-white text-black sm:items-center sm:pt-0" role="main">
+            <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
+                <div class="flex items-center pt-8 sm:justify-start sm:pt-0">
+                    <h1 class="px-4 text-lg text-black border-r border-gray-400">
+                        419                    </h1>
+
+                    <div class="ml-4 text-lg text-black">
+                        Page Expired                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
 ```
 
 ### Caminho da requisição
-_(ex.: GET /cardapio -> rota (web.php) -> CardapioController@index -> view cardapio -> HTML 200)_
+_GET /inscricao -> rota (web.php) -> InscricaoController@create -> view inscricao -> HTML 200 (formulário)_
+_POST /inscricao -> rota (web.php) -> InscricaoController@store -> validação -> redirect 302 para /inscricao -> GET /inscricao -> InscricaoController@create -> view inscricao -> HTML 200 com a mensagem_
 
 ### Respostas
-a) _(responda aqui)_
-b) _(responda aqui)_
-c) _(responda aqui)_
-d) _(responda aqui)_
+a) No teste (a) apareceram os erros `The nome field is required.`, `The email field is required.`, `The produto field is required.` e `The quantidade field is required.`. No teste (b) apareceram `The quantidade field must be at least 1.` e `The telefone field must be 11 digits.`. O que eu já tinha digitado continuou nos campos (nome, e-mail e produto no teste b). Quem fez isso foi a diretiva/função `old()`, usada no `value="{{ old('nome') }}"` de cada campo: quando a validação falha, o Laravel guarda os dados enviados na sessão, e o `old()` os devolve ao formulário.
+
+b) O curl recebeu 419 (`Page Expired`) mesmo com o `@csrf` na view porque o curl não abre o formulário: ele manda o POST direto, sem o token e sem o cookie de sessão que o navegador teria. O Laravel confere o token antes de executar o controller e, como não veio, bloqueou a requisição. O `@csrf` coloca no formulário um campo escondido, `<input type="hidden" name="_token" value="...">`, que no Ctrl+U aparece logo no começo do `<form>`. O navegador envia esse token de volta no POST, junto com o cookie da sessão, e o Laravel confere os dois. Isso impede que outro site envie um formulário em nome do usuário (ataque CSRF).
+
+c) 1) O usuário abre GET /inscricao: rota -> InscricaoController@create -> view inscricao -> HTML 200 com o formulário. 2) Ele preenche e clica em Enviar: POST /inscricao -> rota `inscricao.store` -> InscricaoController@store -> a validação passa -> o controller responde com um redirect 302 e `Location: /inscricao`, guardando a mensagem de sucesso na sessão. 3) O navegador segue o redirect: GET /inscricao -> InscricaoController@create -> view inscricao, que mostra a mensagem com `session('sucesso')` -> HTML 200. Do clique em Enviar até a mensagem aparecer foram 2 requisições (o POST e o GET depois do redirect), ou 3 se contar o carregamento inicial do formulário.
+
+d) Para evitar que o formulário seja reenviado sem querer (padrão Post/Redirect/Get). Se o `store()` devolvesse a view direto, a página que está na tela seria a resposta de um POST, e ao apertar F5 o navegador perguntaria se quer reenviar o formulário e, se o usuário confirmasse, enviaria os mesmos dados de novo, duplicando a inscrição. Com o redirect, a página atual passa a ser um GET de `/inscricao`, e o F5 só recarrega o formulário.
 
