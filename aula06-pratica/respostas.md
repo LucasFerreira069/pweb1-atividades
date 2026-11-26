@@ -277,16 +277,98 @@ d) Usa-se 301 quando a mudança é definitiva: o endereço antigo nunca mais vai
 ### Saídas
 <!-- curl.exe -i de /cardapio e a linha do Ctrl+U com a Panelada -->
 ```
-(cole aqui a saída do terminal)
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-cache, private
+Date: Wed, 25 Nov 2026 23:19:27 GMT
+Set-Cookie: XSRF-TOKEN=eyJpdiI6Ii9wUXpheVRnbG9SRXF1RmhucHFvcXc9PSIsInZhbHVlIjoiaXB5U3lGbEp4OVJseHpQUUVKaWNUWkZPL05STXNCdFl6YW1RS2pUaVRjazl2c0R3dkdqSDVvRklkSmZyODVJQmZlNnMrTFJ4N1NSV0IwWndkQkp5ZENKenZPbC8rbFFKa25ZdTNrZlBFUzNULzZjYXM5UTB1RmJ5UTdJK2E4R1giLCJtYWMiOiJlODViNWYwMmQzMmZhMmQ5NWQ2ZjFhYmQ5YmEyNjA0NWViMDEwZjdmMWI4M2M2OWYwOWNiZDQ2YWUzYzQwNzY1IiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 01:19:27 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6Ikw0aXFrUWNyVDBXdXdxbDZUZXQyK0E9PSIsInZhbHVlIjoiVGRtdVJETXA4OCtEL2FrUjlCV2ZYNDl0RDFka2kvVE5ielhzcC9OaFBXNHljS0wwbGYrVlhKZEhwd09SdzBZUU5LR1ZrM2hXVjVjZXdqblBQNWoxNkRBTE9TaloxU0MwZ3dZSm1IMzhyUGJ3RjJ6a05IS0F3dEtKUFc2R3d5eDUiLCJtYWMiOiIzYWFkMTBjNTNkMzJkZDM3MTc4YWEzMjQwOWM2YmE4NTFlOTM1MjdiNWIzNDQ4Yzk2YTM4Nzg1M2Q5YWFhN2Q0IiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 01:19:27 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio | Feira Digital</title>
+</head>
+<body>
+    <nav>
+    <a href="http://127.0.0.1:8000">Início</a> |
+    <a href="http://127.0.0.1:8000/produtos">Produtos</a>
+</nav>
+<hr>
+    <main>
+            <h1>Cardápio da Feira</h1>
+
+    <p>Pratos disponíveis: 3</p>
+
+    <ul>
+                    <li>Baião de dois - R$ 18,00</li>
+                    <li>Tapioca de queijo - R$ 8,50</li>
+                    <li>Cuscuz com ovo - R$ 7,00</li>
+            </ul>
+    </main>
+</body>
+</html>
+
+
+
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-cache, private
+Date: Wed, 25 Nov 2026 23:36:01 GMT
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IjlHQXJVM2FXRDJjcDRLbVcvVllLUEE9PSIsInZhbHVlIjoiT1hiVTFOUVFxVlgxNGdWZmNKaFFCVGFDdjYva2N1UkxKdi9jU3llUExOL0hPL0tJNVNML2wybThkNFMzMGEyR2tlcXlzMmFxY3J3UVRqY1RsNTRaTVNXMWpvekY0MFhidmJ1YWJDSkprSDF3UkV0dUY4RElTam54OC9UQzBpNUUiLCJtYWMiOiI3ZDQ4ZTViMDcyYWFhNGU1ZmM1MDFmMGMyMTU3Y2FmZDdjMmUyYTljYTQ4ZDFlNDgzMjIxMDQ2NmNjODYxZDJkIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 01:36:01 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6IkZmSkNJQ1Q1Wms1eGlRMFVvYWx0dGc9PSIsInZhbHVlIjoiTzVSenhMVVJVSzhqbFZXQVVhWWdtWXpZVDkwNmtBSkhrNS9NOURoZWw1U1pGNURaMVBtR3FnY0h5ZlJCTm1CUkxadWVRN3lKcXY1WXM1Ulg4Y0VkTXhqTWlERCtKTjJDWXE1a0FXTlE1YWNHUGw1RDBPc09JV0hFb2FiRmFZWEUiLCJtYWMiOiIyOTQwMmJjNDdlYWI2MzA3OTgwMGJhNTdkMTFjNmNjZmM1MWUwNTUzNWMzODJlZjI2ZmYxYmMwZDE0YzM5OGU5IiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 01:36:01 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio | Feira Digital</title>
+</head>
+<body>
+    <nav>
+    <a href="http://127.0.0.1:8000">Início</a> |
+    <a href="http://127.0.0.1:8000/produtos">Produtos</a>
+</nav>
+<hr>
+    <main>
+            <h1>Cardápio da Feira</h1>
+
+    <p>Pratos disponíveis: 1</p>
+
+    <ul>
+                    <li>&lt;b&gt;Panelada&lt;/b&gt; - R$ 20,00</li>
+            </ul>
+    </main>
+</body>
+</html>
+
+linha do Ctrl+U com a Panelada:
+   <ul>
+                      <li>&lt;b&gt;Panelada&lt;/b&gt; - R$ 20,00</li>
+            </ul>
 ```
 
 ### Caminho da requisição
-_(ex.: GET /cardapio -> rota (web.php) -> CardapioController@index -> view cardapio -> HTML 200)_
+_GET /cardapio -> rota (web.php) com closure (nome cardapio) -> view cardapio (@extends layouts.app, @include partials.menu) -> HTML 200_
+
+
+
 
 ### Respostas
-a) _(responda aqui)_
-b) _(responda aqui)_
-c) _(responda aqui)_
+a) GET /cardapio -> rota (web.php) -> closure, que monta o array de pratos e chama `view('cardapio', ['pratos' => $pratos])` -> view cardapio, que usa o layout -> HTML 200.
+
+b) Na página apareceu o texto `<b>Panelada</b>` exatamente assim, com as tags visíveis, e não "Panelada" em negrito. No código-fonte (Ctrl+U) a linha ficou: `<li>&lt;b&gt;Panelada&lt;/b&gt; - R$ 20,00</li>`. O `{{ }}` do Blade escapa os caracteres especiais do HTML: `<` vira `&lt;` e `>` vira `&gt;`, então o navegador mostra como texto e não interpreta como tag. Isso protege o site porque, se o dado viesse de um usuário e tivesse algo como `<script>`, o código não seria executado na página de quem a abre (ataque XSS).
+
+c) O Blade juntou quatro arquivos: `routes/web.php` (onde a closure chama a view), `resources/views/cardapio.blade.php` (a view da página), `resources/views/layouts/app.blade.php` (o layout, trazido pelo `@extends('layouts.app')`, com o HTML base e os `@yield`) e `resources/views/partials/menu.blade.php` (o menu, incluído pelo layout com `@include('partials.menu')`).
 
 
 ## A06: Menu completo e rotas com nome
@@ -294,16 +376,44 @@ c) _(responda aqui)_
 ### Saídas
 <!-- php artisan route:list --except-vendor e a mensagem de erro do item 4 -->
 ```
-(cole aqui a saída do terminal)
+ GET|HEAD       / .................................................... inicio
+  GET|HEAD       admin ..................................... routes/web.php:83
+  GET|HEAD       boas-vindas-turma/{turma?} ................ routes/web.php:78
+  GET|HEAD       cardapio ....................... cardapio › routes/web.php:96
+  GET|HEAD       cartao .................................... routes/web.php:26
+  GET|HEAD       em-breve .................................. routes/web.php:87
+  GET|HEAD       fale-conosco ........................................ contato
+  GET|HEAD       idade/{ano} ............................... routes/web.php:71
+  ANY            loja ................ Illuminate\Routing › RedirectController
+  GET|HEAD       meu-nome .................................. routes/web.php:22
+  GET|HEAD       ola ........................................ routes/web.php:8
+  GET|HEAD       perfil-criado ............................. routes/web.php:49
+  GET|HEAD       perfil-json ............................... routes/web.php:38
+  GET|HEAD       produtos ........... produtos.index › ProdutoController@index
+  ANY            produtos-antigos .... Illuminate\Routing › RedirectController
+  GET|HEAD       produtos/{id} ........ produtos.show › ProdutoController@show
+  GET|HEAD       quem-somos ............................................ sobre
+  GET|HEAD       tabuada/{numero} .......................... routes/web.php:61
+  GET|HEAD       {fallbackPlaceholder} .................... routes/web.php:108
+
+                                                           Showing [19] routes
+
+
+
+
+
+
 ```
 
 ### Caminho da requisição
-_(ex.: GET /cardapio -> rota (web.php) -> CardapioController@index -> view cardapio -> HTML 200)_
+_GET /quem-somos -> rota (web.php), Route::view com nome `sobre` -> view pagina (@extends layouts.app, @include partials.menu, links gerados com route()) -> HTML 200_
 
 ### Respostas
-a) _(responda aqui)_
-b) _(responda aqui)_
-c) _(responda aqui)_
+a) Pelo `route:list`, as rotas atendidas por **closure** mostram `routes/web.php:linha` na coluna da ação: `admin`, `boas-vindas-turma/{turma?}`, `cardapio`, `cartao`, `em-breve`, `idade/{ano}`, `meu-nome`, `ola`, `perfil-criado`, `perfil-json`, `tabuada/{numero}` e o `{fallbackPlaceholder}`. As atendidas por **controller** mostram `Classe@método`: `produtos` (`produtos.index › ProdutoController@index`) e `produtos/{id}` (`produtos.show › ProdutoController@show`). Eu sei porque a closure não tem nome de classe, então o Laravel mostra o arquivo e a linha onde ela foi escrita, e o controller aparece como `NomeDoController@metodo`. As rotas `inicio`, `fale-conosco` e `quem-somos` são `Route::view`, e os redirecionamentos `loja` e `produtos-antigos` aparecem com `Illuminate\Routing › RedirectController`; nenhuma delas usa closure minha nem controller meu.
+
+b) Porque os links do menu usam `route('nome')` e não o endereço escrito à mão. Eu mudei só o endereço (`/sobre` virou `/quem-somos` e `/contato` virou `/fale-conosco`) e mantive os nomes `sobre` e `contato`. Quando a página é montada, o `route('sobre')` consulta o nome, encontra a rota e gera o endereço atual (`/quem-somos`). Por isso o menu continuou funcionando sem mexer em nenhuma view.
+
+c) A mensagem foi `Route [sobree] not defined.` (`RouteNotFoundException`, status 500). Ela aparece em todas as páginas porque o menu fica no `partials/menu.blade.php`, que é incluído pelo layout, e todas as páginas usam esse layout.
 
 
 ## A07: Do closure ao controller
