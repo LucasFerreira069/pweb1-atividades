@@ -44,4 +44,15 @@ class ProdutoController extends Controller
 
         return view('produtos.index', ['produtos' => $filtrados]);
     }
+
+    public function showJson(int $id)
+    {
+        $produtos = $this->produtos();
+
+        if (!isset($produtos[$id])) {
+            return response()->json(['erro' => "Produto $id não encontrado"], 404);
+        }
+
+        return response()->json(['id' => $id] + $produtos[$id], 200);
+    }
 }

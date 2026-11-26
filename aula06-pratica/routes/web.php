@@ -101,6 +101,11 @@ Route::get('/produtos/categoria/{categoria}', [ProdutoController::class, 'catego
     ->name('produtos.categoria');
 
 
+Route::get('/produtos/{id}/json', [ProdutoController::class, 'showJson'])
+    ->whereNumber('id')
+    ->name('produtos.show-json');
+
+
 Route::fallback(function () {
     return response('Página não encontrada', 404);
 });
