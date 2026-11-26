@@ -421,17 +421,122 @@ c) A mensagem foi `Route [sobree] not defined.` (`RouteNotFoundException`, statu
 ### Saídas
 <!-- trecho da rota antes e depois, curl.exe -i de antes e de depois, mensagem de erro sem o use -->
 ```
-(cole aqui a saída do terminal)
+Route::get('/cardapio', function () {
+    $pratos = [
+        ['nome' => '<b>Panelada</b>', 'preco' => 20.0],
+        ['nome' => 'Baião de dois', 'preco' => 18.0],
+        ['nome' => 'Tapioca de queijo', 'preco' => 8.5],
+        ['nome' => 'Cuscuz com ovo', 'preco' => 7.0],
+    ];
+
+    return view('cardapio', ['pratos' => $pratos]);
+})->name('cardapio');
+
+curl exe antes:
+ HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-cache, private
+Date: Thu, 26 Nov 2026 00:13:02 GMT
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IjN3dkF6Rm9wYjJCNHhFbXY5SjNRV2c9PSIsInZhbHVlIjoiL0gxSm5GL0RJZXdKckRySGhhWVJQWk1wNU9FY1E3YWtvcXdyK2V4ZlJ0N1FTU1U4VTRmM1k2NHVDYkQ0VzFYSFJtK0F0Y1poMTNTV29xWnB1TEtQV0VzMmwxUUd2TW5wMkpHcE0xemlBcGxjcWlCUXlpMzd3ZGIveVEvLzdnMFIiLCJtYWMiOiI2YTA1NzI5Zjg0OWRjNzU2Y2NjN2QxNzFkODcwMWU1NDJiZTk0ZDg5ZDMyMGE5ODI3YmMzODZiYWFkNmJhM2EwIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 02:13:02 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6IjROeVBzVlhGc2lqejYxYzQwb0RwVkE9PSIsInZhbHVlIjoiaktqVzVHVUxmT29DWlJnd0ZPMW9qWEhxNTdCRnpJTU5UTHd3RCtXN2dCTTgrSXUrNlVYQzVRTlNPUURUelpQZGJoMnJYbmVSSGFPZzJTdjROQVd2UU9sNU5xRDVqenN2U25sdW96UVoxdTloalN4MHA2dE1JQ3BXb0krUW8wUGciLCJtYWMiOiI5YjBjODYzOTA5NzZiM2JiNDNiOWE1MjMwNDkwNWM5YWU4MWM5YzdhMjYyODJjNTUzNDkzMmI3NTMwZGU2N2Y4IiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 02:13:02 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card├ípio | Feira Digital</title>
+</head>
+<body>
+    <nav>
+    <a href="http://127.0.0.1:8000">In├¡cio</a> |
+    <a href="http://127.0.0.1:8000/produtos">Produtos</a> |
+    <a href="http://127.0.0.1:8000/cardapio">Card├ípio</a> |
+    <a href="http://127.0.0.1:8000/quem-somos">Sobre</a> |
+    <a href="http://127.0.0.1:8000/fale-conosco">Contato</a>
+</nav>
+
+    <main>
+            <h1>Card├ípio da Feira</h1>
+
+    <p>Pratos dispon├¡veis: 4</p>
+
+    <ul>
+                    <li>&lt;b&gt;Panelada&lt;/b&gt; - R$ 20,00</li>
+                    <li>Bai├úo de dois - R$ 18,00</li>
+                    <li>Tapioca de queijo - R$ 8,50</li>
+                    <li>Cuscuz com ovo - R$ 7,00</li>
+            </ul>
+    </main>
+</body>
+</html>
+
+curl exe depois:
+  HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-cache, private
+Date: Thu, 26 Nov 2026 00:36:52 GMT
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IlJSTEV4VytDbnhSYTg2QUJ0QmpKU1E9PSIsInZhbHVlIjoiLzRlZnBYa0RTM1JoZWVIOTEwbVQ1emlCdzBlTVoxVTNleDVLYlNqeHlYZ3VMeTlKOGNneGNlNUt4ODFkTE1va29tZU1mYllpQ2RXRWlwTWxyNktuMXlLSW5lWDFlTnlBbXRQaVRLakZINFQ5bmdGdXJQV0ZwUHJDTytHQ29xUXAiLCJtYWMiOiJjOTM2NDVhMTdjOWM2ZWJkOGQwZjIxYWUzZGU1YmM2NDk3YjA0YjhmYzQ3MTZhOTQzODA4ZTVmNDFhMzdlM2M1IiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 02:36:52 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6IkNXWW44YWV0U3o0WHRvb1d0RmZ3UUE9PSIsInZhbHVlIjoiNmxqSW9wUTBxMjRLSGRvQ0J1L0xBOXU0UTBZWFpMM2xPVEpPUklMVm5UNy92QjlhS09IQlEzK0xJNjNUSS90Zkc4ZFgxSkhCM3gzRi93dGFlT212Wk5mU2xTWWFHbE51VEVScDB4RG9BME91SCsxSHNRZmdsZWpFTkRnRGszQjkiLCJtYWMiOiIzNDUyZTlmYWQxOGViZTc0YWQxOWI1YzViMDMzNTI5NDM2ZmFmMWFiNzM1ZTRlYjY5YTI0YjMyOGU5ZjE0MWIzIiwidGFnIjoiIn0%3D; expires=Thu, 26 Nov 2026 02:36:52 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card├ípio | Feira Digital</title>
+</head>
+<body>
+    <nav>
+    <a href="http://127.0.0.1:8000">In├¡cio</a> |
+    <a href="http://127.0.0.1:8000/produtos">Produtos</a> |
+    <a href="http://127.0.0.1:8000/cardapio">Card├ípio</a> |
+    <a href="http://127.0.0.1:8000/quem-somos">Sobre</a> |
+    <a href="http://127.0.0.1:8000/fale-conosco">Contato</a>
+</nav>
+
+    <main>
+            <h1>Card├ípio da Feira</h1>
+
+    <p>Pratos dispon├¡veis: 4</p>
+
+    <ul>
+                    <li>Bai├úo de dois - R$ 18,00</li>
+                    <li>Tapioca de queijo - R$ 8,50</li>
+                    <li>Cuscuz com ovo - R$ 7,00</li>
+                    <li>&lt;b&gt;Panelada&lt;/b&gt; - R$ 20,00</li>
+            </ul>
+    </main>
+</body>
+</html>
+
+
+
+
+
+mensageem de erro:
+Illuminate\Contracts\Container\BindingResolutionException
+Target class [CardapioController] does not exist.
+GET http://127.0.0.1:8000/cardapio  (status 500)
 ```
 
 ### Caminho da requisição
-_(ex.: GET /cardapio -> rota (web.php) -> CardapioController@index -> view cardapio -> HTML 200)_
+_GET /cardapio -> rota (web.php) -> CardapioController@index -> view cardapio (@extends layouts.app, @include partials.menu) -> HTML 200_
 
 ### Respostas
-a) _(responda aqui)_
-b) _(responda aqui)_
-c) _(responda aqui)_
-d) _(responda aqui)_
+a) Antes, a rota era um closure com o array de pratos dentro do `web.php`: `Route::get('/cardapio', function () { $pratos = [...]; return view('cardapio', ['pratos' => $pratos]); })->name('cardapio');`. Depois ficou só `Route::get('/cardapio', [CardapioController::class, 'index'])->name('cardapio');`. Saiu do `web.php` o array de pratos e o `return view(...)`, e foi para o `CardapioController`: o array virou o método `private function pratos(): array` e o `return view(...)` virou o método `index()`.
+
+b) Agora o caminho é: GET /cardapio -> rota (web.php) -> CardapioController@index -> view cardapio -> HTML 200. Entrou no desenho o **Controller** (o "C" do MVC): a rota só aponta para o controller, o controller prepara os dados e chama a view, e a view monta o HTML.
+
+c) A mensagem foi `Target class [CardapioController] does not exist.` (`BindingResolutionException`, status 500). Sem o `use App\Http\Controllers\CardapioController;`, o PHP não sabe que `CardapioController` é a classe da pasta `app/Http/Controllers`. A rota guarda apenas o nome curto, e o Laravel não encontra nenhuma classe com esse nome para executar. Ao devolver a linha `use`, o erro sumiu.
+
+d) A página que o usuário vê é a mesma, mas o código fica mais organizado. O `web.php` passa a só ligar endereços a ações e não fica cheio de lógica e de dados. A lógica fica em um lugar próprio (o controller), mais fácil de achar, mudar e reaproveitar (por exemplo, o método `pratos()` pode ser usado por outras ações do mesmo controller), e o arquivo de rotas continua pequeno quando o projeto cresce.
 
 
 ## A08: Estoque e categorias
