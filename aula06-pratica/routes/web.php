@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CardapioController;
 use App\Http\Controllers\ProdutoController;
 use Illuminate\Support\Facades\Route;
 
@@ -9,9 +10,9 @@ Route::get('/ola', function () {
     return 'Ola, mundo';
 });
 
-Route::view('/sobre', 'pagina', ['titulo' => 'Sobre', 'texto' => 'A Feira Digital é um projeto da disciplina de Programação Web I.'])->name('sobre');
+Route::view('/quem-somos', 'pagina', ['titulo' => 'Sobre', 'texto' => 'A Feira Digital é um projeto da disciplina de Programação Web I.'])->name('sobre');
 
-Route::view('/contato', 'pagina', ['titulo' => 'Contato', 'texto' => 'Fale com a gente: contato@feiradigital.test'])->name('contato');
+Route::view('/fale-conosco', 'pagina', ['titulo' => 'Contato', 'texto' => 'Fale com a gente: contato@feiradigital.test'])->name('contato');
 
 Route::get('/produtos', [ProdutoController::class, 'index'])->name('produtos.index');
 
@@ -93,16 +94,11 @@ Route::redirect('/loja', '/feira');
 Route::permanentRedirect('/produtos-antigos', '/produtos');
 
 
-Route::get('/cardapio', function () {
-    $pratos = [
-        ['nome' => '<b>Panelada</b>', 'preco' => 20.0],
-        ['nome' => 'Baião de dois', 'preco' => 18.0],
-        ['nome' => 'Tapioca de queijo', 'preco' => 8.5],
-        ['nome' => 'Cuscuz com ovo', 'preco' => 7.0],
-    ];
+Route::get('/cardapio', [CardapioController::class, 'index'])->name('cardapio');
 
-    return view('cardapio', ['pratos' => $pratos]);
-})->name('cardapio');
+Route::get('/produtos/categoria/{categoria}', [ProdutoController::class, 'categoria'])
+    ->whereAlpha('categoria')
+    ->name('produtos.categoria');
 
 
 Route::fallback(function () {

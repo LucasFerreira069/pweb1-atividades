@@ -10,6 +10,11 @@
             <li>
                 <a href="{{ route('produtos.show', $id) }}">{{ $produto['nome'] }}</a>
                 - R$ {{ number_format($produto['preco'], 2, ',', '.') }}
+                @if ($produto['estoque'] > 0)
+                    ({{ $produto['estoque'] }} em estoque)
+                @else
+                    <strong>Esgotado</strong>
+                @endif
             </li>
         @endforeach
     </ul>
