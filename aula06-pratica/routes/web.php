@@ -3,6 +3,7 @@
 use App\Http\Controllers\CardapioController;
 use App\Http\Controllers\ProdutoController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\InscricaoController;
 
 Route::view('/', 'pagina', ['titulo' => 'Feira Digital', 'texto' => 'Bem-vindo à Feira Digital.'])->name('inicio');
 
@@ -104,6 +105,10 @@ Route::get('/produtos/categoria/{categoria}', [ProdutoController::class, 'catego
 Route::get('/produtos/{id}/json', [ProdutoController::class, 'showJson'])
     ->whereNumber('id')
     ->name('produtos.show-json');
+
+Route::get('/inscricao', [InscricaoController::class, 'create'])->name('inscricao.create');
+Route::post('/inscricao', [InscricaoController::class, 'store'])->name('inscricao.store');
+
 
 
 Route::fallback(function () {
