@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PlanoController;
 use App\Domain\Academia\PlanoTrimestral;
 use Illuminate\Support\Facades\Route;
 
@@ -39,5 +40,7 @@ Route::get('/simular/{valor}', function (float $valor) {
 Route::get('/manutencao', function () {
     return response('Sistema em manutenção', 503);
 });
+
+Route::get('/planos', [PlanoController::class, 'index'])->name('planos.index');
 
 Route::redirect('/inicio', '/', 302);

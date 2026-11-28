@@ -131,8 +131,9 @@ b) O `route('inicio')` gera a URL a partir do nome da rota. Se o endereço mudar
 
 ## R05: A lista pelo controller
 
-a) _(responda aqui)_
-b) _(responda aqui)_
+a) A view chama `$plano->calcularMensalidade()` sempre da mesma forma, mas cada objeto executa a versão da sua própria classe: o mensal não dá desconto, o trimestral dá 10% e o anual dá 20%. Isso é polimorfismo: o mesmo método, com comportamentos diferentes conforme a classe real do objeto, e a view não precisa saber qual é.
+
+b) GET /planos -> rota (`web.php`) -> `PlanoController@index` -> `itens()` monta os objetos da classe de domínio (`PlanoMensal`, `PlanoTrimestral`, `PlanoAnual`) -> view `planos.index` -> HTML 200. A classe de domínio entra no controller, quando ele cria os objetos, e a view só chama os métodos deles.
 
 ## R06: Detalhe, abort(404) e fallback
 
