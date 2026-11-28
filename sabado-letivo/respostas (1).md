@@ -213,26 +213,45 @@ e)  Caminho do teste (4): (1) GET /planos/novo, o navegador pede o formulário; 
 
 ### route:list
 ```
-(cole aqui a saída de php artisan route:list --except-vendor)
+ GET|HEAD   / ..................................... inicio › routes/web.php:7
+  ANY        inicio .................. Illuminate\Routing › RedirectController
+  GET|HEAD   manutencao .................................... routes/web.php:40
+  GET|HEAD   planos ..................... planos.index › PlanoController@index
+  POST       planos ..................... planos.store › PlanoController@store
+  GET|HEAD   planos/json .................. planos.json › PlanoController@json
+  GET|HEAD   planos/novo .............. planos.create › PlanoController@create
+  GET|HEAD   planos/{indice} .............. planos.show › PlanoController@show
+  GET|HEAD   simular/{valor} ............................... routes/web.php:27
+  GET|HEAD   sobre ......................................... routes/web.php:14
+  GET|HEAD   status ........................................ routes/web.php:18
+  GET|HEAD   {fallbackPlaceholder} ......................... routes/web.php:57
+
+                                                           Showing [12] routes
 ```
 
 ### Caminho de três requisições
-1. Closure: _(ex.: GET /simular/2 -> rota (web.php) -> closure -> objeto ProdutoPorPeso -> texto 200)_
-2. Controller e view: _(responda aqui)_
-3. JSON: _(responda aqui)_
+1. Closure: GET /simular/150 -> rota (web.php, com `where` numérico) -> closure -> objeto PlanoTrimestral (App\Domain\Academia) -> texto "Plano Trimestral com valor base de R$ 150,00: mensalidade de R$ 135,00." com status 200
+2. Controller e view: GET /planos -> rota (web.php) -> PlanoController@index -> itens() cria objetos de App\Domain\Academia (os fixos mais os cadastrados na sessão) -> view planos.index (que estende layouts.app e inclui partials.menu) -> HTML 200
+3. JSON: GET /planos/json -> rota (web.php) -> PlanoController@json -> array_map com paraArray() em cada objeto de App\Domain\Academia -> response()->json -> JSON com status 200
 
 ### Perguntas de revisão
 1. Qual a diferença entre uma requisição GET e uma POST? Dê um exemplo de cada no seu sistema.
-   _(responda aqui)_
+   O GET pede um recurso e não altera nada no servidor; os parâmetros vão na URL. O POST envia dados no corpo da requisição para criar ou alterar algo, e no Laravel exige o token CSRF. Exemplo de GET: `GET /planos` lista os planos. Exemplo de POST: `POST /planos` cadastra um novo plano.
+   
 2. O que o `declare(strict_types=1);` muda? O que aconteceria ao passar `'12'` (texto) para um parâmetro `float` com ele ligado?
-   _(responda aqui)_
+   Ele desliga a conversão automática de tipos nas chamadas feitas naquele arquivo. Sem ele, o PHP converteria `'12'` para `12.0` sem avisar. Com ele ligado, `new PlanoMensal('12')` lança `TypeError` (o argumento deve ser `float`, e foi passado `string`).
+
 3. Por que os atributos das suas classes são `private`? Como a view consegue mostrar o nome do item?
-   _(responda aqui)_
+   Por encapsulamento: só a própria classe altera os dados, então o construtor garante a regra (valor base maior que zero) e o objeto nunca fica em estado inválido. A view mostra o nome chamando o getter público `$plano->getNome()`.
+
 4. Qual a diferença entre `{{ $x }}` e `{!! $x !!}` no Blade? Qual é mais seguro e por quê?
-   _(responda aqui)_
+   `{{ $x }}` escapa o HTML antes de imprimir (converte `<` em `&lt;`, por exemplo). `{!! $x !!}` imprime o conteúdo cru, sem escapar. O `{{ }}` é mais seguro, porque impede XSS: se alguém digitar `<script>` num campo, ele aparece como texto em vez de executar.
+
 5. No seu projeto, onde está o Model, a View e o Controller? (Lembre: ainda não usamos banco de dados.)
-   _(responda aqui)_
+   Model: as classes de domínio em `app/Domain/Academia` (`Plano`, `PlanoMensal`, `PlanoTrimestral`, `PlanoAnual`). View: os arquivos em `resources/views` (`inicio`, `nao-encontrada`, `layouts/app`, `partials/menu`, `planos/*`). Controller: `app/Http/Controllers/PlanoController.php` (e as closures de `routes/web.php` nas rotas rápidas).
+
 6. O que acontece se uma rota nova for escrita abaixo do `Route::fallback`?
-   _(responda aqui)_
+   No Laravel (confirmei no código do framework), o fallback só é usado quando nenhuma outra rota casa com o endereço. Por isso uma rota escrita abaixo dele ainda funciona. Mesmo assim, a convenção é deixar o fallback por último, para que fique claro que ele é a última tentativa.
+
 7. O que significam os códigos 200, 302, 404, 419 e 503? Em que parte do seu sistema cada um aparece?
-   _(responda aqui)_
+   200 (OK): a requisição deu certo, como em `/planos` e `/status`. 302 (Found): redirecionamento, como em `/inicio` para `/` e no `store()` depois de cadastrar. 404 (Not Found): recurso inexistente, como em `/planos/99` (`abort(404)`) e `/qualquer-coisa` (fallback). 419 (Page Expired): token CSRF ausente ou inválido, como no POST sem `@csrf` feito com o `curl.exe`. 503 (Service Unavailable): serviço indisponível, como em `/manutencao`.
