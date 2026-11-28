@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
+use InvalidArgumentException;
 use App\Domain\Academia\Plano;
 use App\Domain\Academia\PlanoAnual;
 use App\Domain\Academia\PlanoMensal;
@@ -59,5 +61,29 @@ class PlanoController extends Controller
         $dados = array_map(fn ($plano) => $plano->paraArray(), $this->itens());
 
         return response()->json($this->itens());
+    }
+
+        public function create()
+    {
+        return view('planos.create');
+    }
+
+    public function store(Request $request)
+    {
+        $dados = $request->validate([
+            'tipo' => 'required|in:mensal,trimestral,anual',
+            'valor' => 'required|numeric',
+        ]);
+
+        try {
+            $plano = $this->criar($dados);
+        } catch (InvalidArgumentException $e) {
+            return back()->withErrors(['valor' => $e->getMessage()])->withInput();
+        }
+
+        session()->push('planos', $dados);
+
+        return redirect()->route('planos.index')
+            ->with('sucesso', "{$plano->getNome()} cadastrado!");
     }
 }

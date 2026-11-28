@@ -14,9 +14,13 @@
     </style>
 </head>
 <body>
-    @include('partials.menu')
+     @include('partials.menu')
 
     <main>
+        @if (session('sucesso'))
+            <p style="background:#dcfce7; padding:10px; border-radius:6px;">{{ session('sucesso') }}</p>
+        @endif
+
         @yield('conteudo')
     </main>
 

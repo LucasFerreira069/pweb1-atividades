@@ -184,22 +184,30 @@ b)Sem o `paraArray()` (com `response()->json($this->itens())`), o JSON saiu como
 ## R08: Formulário de cadastro
 
 a) Testes:
-1. Enviar vazio: _(o que apareceu)_
-2. Preço `abc`: _(o que apareceu)_
-3. Preço `0`: _(o que apareceu)_
-4. Cadastro certo: _(o que apareceu)_
+1. Enviar vazio: The valor field is required.
+2. Preço `abc`: The valor field must be a number.
+3. Preço `0`: O valor base deve ser maior que zero.
+4. Cadastro certo: Apareceu plano mensal cadastrado! e adicionou um novo plano nos planso da academia.
 
-b) _(responda aqui)_
+b) Quem recusou foi a minha classe, não o `validate`: o `validate` só exige que o valor seja numérico, e `0` é numérico. Quem lançou a `InvalidArgumentException` foi o construtor de `Plano`. O `catch` do controller pegou a exceção e chamou `back()->withErrors(['valor' => $e->getMessage()])->withInput()`, então a mensagem foi para a sessão (flash) e a view a mostrou com `@error('valor')`, mantendo o que foi digitado com `old()`.
+
 
 c)
 ```
-(cole aqui a primeira linha do curl.exe -i -X POST)
+HTTP/1.1 419 unknown status
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+date: Sat, 28 Nov 2026 17:37:03 GMT
+Content-Type: text/html; charset=utf-8
 ```
-_(por que 419?)_
+O status é 419 porque o POST veio sem o token CSRF. O `@csrf` do formulário coloca o token na requisição; o `curl.exe` não manda o token, e o Laravel recusa a requisição (419, "Page Expired") antes de chegar ao controller. Isso protege contra envios de formulário forjados por outros sites.
 
-d) _(responda aqui)_
 
-e) _(responda aqui)_
+d)  A sessão guarda o array `$dados` e não o objeto `$plano` porque, no `config/session.php`, a `serialization` é `json` (Laravel [versão de `php artisan --version`]). O JSON só guarda propriedades públicas, e os atributos do `Plano` são `private`, então o objeto se perderia. Por isso o `criar()` remonta o objeto a partir do array a cada requisição.
+
+e)  Caminho do teste (4): (1) GET /planos/novo, o navegador pede o formulário; o controller `create()` devolve a view `planos.create`. (2) Ao clicar em Cadastrar, POST /planos com `_token`, `tipo` e `valor`; o middleware confere o CSRF, `store()` valida, `criar()` monta o objeto, a classe aceita o valor, `session()->push` guarda os dados e responde com redirect 302 para /planos, com a mensagem de sucesso na sessão. (3) GET /planos, o navegador segue o redirect; `index()` remonta os objetos da sessão e a view mostra a lista com a mensagem. Foram 3 requisições.
 
 ## R10: Testes finais e explicações
 

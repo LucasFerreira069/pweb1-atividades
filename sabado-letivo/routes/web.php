@@ -43,6 +43,9 @@ Route::get('/manutencao', function () {
 
 Route::get('/planos', [PlanoController::class, 'index'])->name('planos.index');
 
+Route::get('/planos/novo', [PlanoController::class, 'create'])->name('planos.create');
+Route::post('/planos', [PlanoController::class, 'store'])->name('planos.store');
+
 Route::get('/planos/{indice}', [PlanoController::class, 'show'])
     ->whereNumber('indice')
     ->name('planos.show');
