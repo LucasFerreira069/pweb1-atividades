@@ -32,12 +32,11 @@ abstract class Plano
     abstract public function calcularMensalidade(): float;
 
     public function calcularTotal(): float
-    {
-        return round(
-            $this->calcularMensalidade() * $this->duracaoMeses() + $this->taxaMatricula(),
-            2
-        );
-    }
+{
+    $total = $this->calcularMensalidade() * $this->duracaoMeses() + $this->taxaMatricula();
+
+    return round(max($total, 0), 2);
+}
 
     public function paraArray(): array
     {
