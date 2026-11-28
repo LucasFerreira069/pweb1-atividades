@@ -1,18 +1,62 @@
 # Respostas: sábado letivo (28/11/2026)
 
-Nome: _(seu nome)_
-Tema: _(número e nome)_
+Nome: Lucas Ferreira Da Silva Filho
+Tema: 07 - academia
 
 ## R02: Classes do domínio
 
 ### Saída do tinker
 ```
-(cole aqui a saída do terminal)
+> $p = new App\Domain\Academia\PlanoTrimestral(150.0);           
+
+= App\Domain\Academia\PlanoTrimestral {#7445}
+
+> $p->calcularMensalidade();                                     
+
+= 135.0
+
+>                                                                
+> $p->calcularTotal();                                           
+
+= 430.0
+
+> $p->paraArray();                                               
+
+= [
+    "nome" => "Plano Trimestral",
+    "tipo" => "trimestral",
+    "valor_base" => 150.0,
+    "mensalidade" => 135.0,
+    "duracao_meses" => 3,
+    "taxa_matricula" => 25.0,
+    "total" => 430.0,
+  ]
+
+> $m = new App\Domain\Academia\PlanoMensal();                    
+
+= App\Domain\Academia\PlanoMensal {#7467}
+
+> $m->calcularMensalidade();                                     
+
+= 120.0
+
+> $a = new App\Domain\Academia\PlanoAnual();                     
+
+= App\Domain\Academia\PlanoAnual {#7427}
+
+> $a->calcularMensalidade();                                     
+
+= 96.0
+
+> new App\Domain\Academia\PlanoAnual(0);                         
+
+   InvalidArgumentException  O valor base deve ser maior que zero
 ```
 
 a) Saída colada acima.
-b) Tabela de classes preenchida no README.md: _(sim/não)_
-c) _(responda aqui)_
+b) Tabela de classes preenchida no README.md: sim
+c) O Laravel usa o autoload PSR-4: o prefixo `App\` aponta para a pasta `app/`. Para achar `App\Domain\Academia\Plano`, ele procura `app/Domain/Academia/Plano.php`. A pasta tem que ser igual ao namespace e o arquivo igual ao nome da classe. Se divergir, o autoload não encontra a classe e dá "Class not found".
+
 
 ## R03: Rotas rápidas
 
