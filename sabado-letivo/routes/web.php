@@ -43,4 +43,12 @@ Route::get('/manutencao', function () {
 
 Route::get('/planos', [PlanoController::class, 'index'])->name('planos.index');
 
+Route::get('/planos/{indice}', [PlanoController::class, 'show'])
+    ->whereNumber('indice')
+    ->name('planos.show');
+
 Route::redirect('/inicio', '/', 302);
+
+Route::fallback(function () {
+    return response()->view('nao-encontrada', [], 404);
+});

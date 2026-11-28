@@ -140,9 +140,28 @@ b) GET /planos -> rota (`web.php`) -> `PlanoController@index` -> `itens()` monta
 ### Saídas
 ```
 (cole aqui o curl.exe -i de /produtos/99 e /qualquer-coisa: primeira linha e Content-Type)
+
+
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+date: Sat, 28 Nov 2026 15:47:24 GMT
+Content-Type: text/html; charset=utf-8
+
+
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Sat, 28 Nov 2026 15:48:42 GMT
+Content-Type: text/html; charset=utf-8
 ```
 
-a) _(responda aqui)_
+a) `/planos/99` casou com a rota `planos.show`, e quem respondeu foi o controller: o `show()` não achou o índice e chamou `abort(404)`, então a página é a 404 padrão do Laravel. `/qualquer-coisa` não casou com nenhuma rota, então quem respondeu foi o `Route::fallback`, que devolve a view `nao-encontrada` (com o layout do sistema) e status 404.
+
 b) Saídas coladas acima.
 
 ## R07: JSON pelo controller

@@ -7,7 +7,8 @@
     <ul>
         @forelse ($planos as $indice => $plano)
             <li>
-                {{ $plano->getNome() }} ({{ $plano->tipo() }}):
+                <a href="{{ route('planos.show', $indice) }}">{{ $plano->getNome() }}</a>
+                ({{ $plano->tipo() }}):
                 mensalidade de R$ {{ number_format($plano->calcularMensalidade(), 2, ',', '.') }},
                 total de R$ {{ number_format($plano->calcularTotal(), 2, ',', '.') }}
                 em {{ $plano->duracaoMeses() }} mês(es)

@@ -39,4 +39,18 @@ class PlanoController extends Controller
     {
         return view('planos.index', ['planos' => $this->itens()]);
     }
+
+        public function show(int $indice)
+    {
+        $planos = $this->itens();
+
+        if (!isset($planos[$indice])) {
+            abort(404);
+        }
+
+        return view('planos.show', [
+            'plano' => $planos[$indice],
+            'indice' => $indice,
+        ]);
+    }
 }
