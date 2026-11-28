@@ -4,8 +4,11 @@ use App\Domain\Academia\PlanoTrimestral;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    return view('inicio', [
+        'sistema' => 'Iron Force',
+        'tema' => 'Tema 07: Academia - planos mensal, trimestral e anual',
+    ]);
+})->name('inicio');
 
 Route::get('/sobre', function () {
     return 'Sistema de gestão da Academia Força Total: planos mensal, trimestral e anual.';
@@ -13,7 +16,7 @@ Route::get('/sobre', function () {
 
 Route::get('/status', function () {
     return [
-        'sistema' => 'Academia Força Total',
+        'sistema' => 'Academia Iron Force',
         'tema' => 'Tema 07: Academia',
         'autor' => 'Lucas Ferreira da Silva Filho',
         'versao' => '1.0',

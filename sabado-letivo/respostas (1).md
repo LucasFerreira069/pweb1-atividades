@@ -124,8 +124,10 @@ c) Na rota `/simular`, o Model é a classe de domínio `PlanoTrimestral` (regra 
 
 ## R04: Layout, menu e página inicial
 
-a) _(responda aqui)_
-b) _(responda aqui)_
+a) O Blade juntou três arquivos: `inicio.blade.php` (a página, que estende o layout), `layouts/app.blade.php` (a estrutura HTML, com `@yield`) e `partials/menu.blade.php` (o menu, incluído pelo layout com `@include`).
+
+b) O `route('inicio')` gera a URL a partir do nome da rota. Se o endereço mudar no `web.php`, os links continuam certos sem editar cada view. Com `href="/"` fixo, qualquer mudança de endereço quebraria os links.
+
 
 ## R05: A lista pelo controller
 
