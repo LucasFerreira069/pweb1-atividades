@@ -49,6 +49,8 @@ Route::get('/planos/{indice}', [PlanoController::class, 'show'])
 
 Route::redirect('/inicio', '/', 302);
 
+Route::get('/planos/json', [PlanoController::class, 'json'])->name('planos.json');
+
 Route::fallback(function () {
     return response()->view('nao-encontrada', [], 404);
 });

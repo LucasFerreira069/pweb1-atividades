@@ -169,10 +169,17 @@ b) Saídas coladas acima.
 ### Saídas
 ```
 (cole aqui o curl.exe -i de /produtos/json)
+
+HTTP/1.1 200 OK
+Cache-Control: no-cache, private
+Content-Type: application/json
+[{"nome":"Plano Mensal","tipo":"mensal","valor_base":120,"mensalidade":120,"duracao_meses":1,"taxa_matricula":50,"total":170},{"nome":"Plano Trimestral","tipo":"trimestral","valor_base":150,"mensalidade":135,"duracao_meses":3,"taxa_matricula":25,"total":430},{"nome":"Plano Anual","tipo":"anual","valor_base":130,"mensalidade":104,"duracao_meses":12,"taxa_matricula":0,"total":1248}]
+
 ```
 
 a) Saída colada acima.
-b) _(responda aqui)_
+b)Sem o `paraArray()` (com `response()->json($this->itens())`), o JSON saiu como `[{},{},{}]`: cada plano aparece como um objeto vazio. O `json_encode` só enxerga propriedades públicas, e os atributos `nome` e `valorBase` são `private`, então ele não tem acesso a nenhum. O `paraArray()` resolve porque é um método da própria classe, que pode ler os atributos privados e devolver um array comum, com os dados que a classe decidiu expor (inclusive os calculados, como `mensalidade` e `total`).
+
 
 ## R08: Formulário de cadastro
 

@@ -53,4 +53,11 @@ class PlanoController extends Controller
             'indice' => $indice,
         ]);
     }
+
+        public function json()
+    {
+        $dados = array_map(fn ($plano) => $plano->paraArray(), $this->itens());
+
+        return response()->json($this->itens());
+    }
 }
