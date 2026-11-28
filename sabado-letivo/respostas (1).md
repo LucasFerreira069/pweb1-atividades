@@ -63,11 +63,64 @@ c) O Laravel usa o autoload PSR-4: o prefixo `App\` aponta para a pasta `app/`. 
 ### Saídas
 ```
 (cole aqui o curl.exe -i de /status, /manutencao e /inicio)
+
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Sat, 28 Nov 2026 15:13:16 GMT
+Content-Type: application/json
+Set-Cookie: XSRF-TOKEN=eyJpdiI6ImZEVVRETVJ4VTBnOU14MHAxeXdTZ1E9PSIsInZhbHVlIjoiQ04zbGhBNkN3QnF6RGo1WHlveVVTeHU4UDdOMXo4ejJReEhiWWhTUDdWK3hGdHBGNEF3Q1RNbEFlQkdNWTIwWm5HaU0zaUY0cUg3ZGlxWkZaSC9NZXZLOXlFT0FJelNEODZRVGR1T3NiQngxbnZVSXNSNUxpbGNmNEZ3aXZCdWEiLCJtYWMiOiJiOTRkMDE4MGI0NmViMmI4MGE5ZTZjNWJjYjUxODMzZTgyZGNiOTYwNTcxODc0ZGQ0NTRlM2UxMDE4N2ZlYTBmIiwidGFnIjoiIn0%3D; expires=Sat, 28 Nov 2026 17:13:16 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6Im1oSmgxNDkxWEc4WDFOeWFIUHdjTnc9PSIsInZhbHVlIjoiRGFFUzRBdmdTYTA4WVoyZGpNc3U1VnlJbUNFWFZOVlA2bXlBdTNsUDF3ZHo5QThWUUJBeStRYm5ObTlsRWNzY0JWSGtiV0FMdjlxbCtvNm9XWEdjRzVWV05ZbDFSSm8wcTNOUFRscEZDYTZyUmYxVVhtQUdDb2ZKTURtU3lwNlciLCJtYWMiOiI4MjZhOTdiMmM5NTE4M2U3MmQxMDQ3YjQ5NjJmZjg0Y2E3ZjcxYzhjZTdmYWE0NTM2NmNiODc2NjhhOTA4OWExIiwidGFnIjoiIn0%3D; expires=Sat, 28 Nov 2026 17:13:16 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+{"sistema":"Academia For\u00e7a Total","tema":"Tema 07: Academia","autor":"Lucas Ferreira da Silva Filho","versao":"1.0"}
+
+
+
+HTTP/1.1 503 Service Unavailable
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Sat, 28 Nov 2026 15:14:11 GMT
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IjdnLy9GNXJZbDB1KzN3QTVIVkJwUVE9PSIsInZhbHVlIjoiakl4ZjVUSTRDZ0R4ZFlSR3M0N3RyNGF3eWkrNUVwcWV2dG1nNlFiYldpVTVHMlIyZU5TZXFFSk96V1d4VHJUbHVmQ0ZTZ1djRGFrS3ZVUWtFaVM5L2RoMUNYRDlpTWtGNWVxaVRTd3YyMFc2bFl4L0Q0SStSRlJIZW9La2lyMDEiLCJtYWMiOiJhYTViNmE0NGIwNmIyOWI0NzU4MDQxYWY2OTkwOWVjOWEyYzUyMzUxYjQ0ODBiNTNjMGIwODk0NWYwMDA4MjdlIiwidGFnIjoiIn0%3D; expires=Sat, 28 Nov 2026 17:14:11 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6ImIyTG5USkMxNStQVTR5QmNuSEpCYnc9PSIsInZhbHVlIjoiZld1djJ2ZnExTS9nZU9CR3QycXhDTVY1d3R5blJ3M3hzSWp3Z2lPZzdNaE9scVRxNFdpMmVVaE1XTExKelk4KzFEbFhvY05yR2pFUFRmazNtbWtqOUphTVhrT3Z0WEQ1MnFlMnIvUEIyN0ZkdFJMRFpiSWRhNmhaSWhyQXY3UHUiLCJtYWMiOiI2OTExNzc0NTI1YmU0MDAzNTA5MTljMDEyZDVhYTZhNTg0ZTE0ZDIyYTUzMWVkZmEzYzU5MGQxZjA1YTA5YjI1IiwidGFnIjoiIn0%3D; expires=Sat, 28 Nov 2026 17:14:11 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+Sistema em manutenção
+
+
+HTTP/1.1 302 Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.25
+Cache-Control: no-cache, private
+Date: Sat, 28 Nov 2026 15:15:41 GMT
+Location: /
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IkFGTCtNRnQxRFVaSFl1a2lGdXZ3eUE9PSIsInZhbHVlIjoiTysvSlFMMmp5b2xlQmk2bDBML1RacG9lS0RLVkk1b2RzSVZiaUY1cnMwTlVVWERyd1VtQmVydGNMcTcxbkdxeUY3cVF3QXpzZmNHMGZjY1NHVUhtSDlQaDRHVloyU3BDSGZ0TzU2c21EaUxOSHNRenNCOGxRekgxZUZ0Tml5QXIiLCJtYWMiOiIyZjhkZmUyYTczZmRiMDI4OGYwYmRlMGZmZTUxYTg4MTM5ZWQwYTBiZDgwZDk1ZGFjMTUwYTZlM2MxMGY1ZjcyIiwidGFnIjoiIn0%3D; expires=Sat, 28 Nov 2026 17:15:41 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6IkZWOXNnZGg3K3FVWWp6NzVxZjFXTWc9PSIsInZhbHVlIjoid2R5TkVOTXdaRCtZTkNmSmV6VEFPMjNxcHJ5N2R6ZnZvY1dDUm1lc0VxQ3AvNStzSDB1Z2hqajlOcTNkRE43eEtmM29udEtIT0hob1RTbWplbEF4Z0liUnQydU9ybmpDWXdkbVNNaXJtVTMxS1gwQmVOZUdlVGFlMi83UmxhYXAiLCJtYWMiOiIzZGQxOTE2MGY2MGNjMDUyZGI3OTI3M2NlZTUyN2U5MWEzZDY5ZTVjYmY1YTM3ZTJmMDYxYjVmZjRkZDA4MGRiIiwidGFnIjoiIn0%3D; expires=Sat, 28 Nov 2026 17:15:41 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="refresh" content="0;url='/'" />
+
+        <title>Redirecting to /</title>
+    </head>
+    <body>
+        Redirecting to <a href="/">/</a>.
+    </body>
+</html>
 ```
 
-a) Content-Type do /status: _(responda aqui)_ — Location do /inicio: _(responda aqui)_
-b) _(responda aqui)_
-c) _(responda aqui)_
+a) Content-Type do /status: application/json — Location do /inicio: /
+
+b) O status é 404. A rota `/simular/{valor}` tem `->where('valor', '[0-9]+(\.[0-9]+)?')`, e `abc` não casa com essa expressão regular. Como nenhuma rota combinou com o endereço, o Laravel responde 404 sem executar a closure.
+
+c) Na rota `/simular`, o Model é a classe de domínio `PlanoTrimestral` (regra de negócio e cálculo da mensalidade), o Controller é a closure em `routes/web.php` (recebe o valor, monta o objeto e devolve a resposta) e não há View, porque a resposta é texto puro.
 
 ## R04: Layout, menu e página inicial
 

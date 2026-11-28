@@ -1,7 +1,40 @@
 <?php
 
+use App\Domain\Academia\PlanoTrimestral;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/sobre', function () {
+    return 'Sistema de gestão da Academia Força Total: planos mensal, trimestral e anual.';
+});
+
+Route::get('/status', function () {
+    return [
+        'sistema' => 'Academia Força Total',
+        'tema' => 'Tema 07: Academia',
+        'autor' => 'Lucas Ferreira da Silva Filho',
+        'versao' => '1.0',
+    ];
+});
+
+Route::get('/simular/{valor}', function (float $valor) {
+    try {
+        $plano = new PlanoTrimestral($valor);
+    } catch (InvalidArgumentException $e) {
+        return response($e->getMessage(), 422);
+    }
+
+    $mensalidade = number_format($plano->calcularMensalidade(), 2, ',', '.');
+    $base = number_format($valor, 2, ',', '.');
+
+    return "{$plano->getNome()} com valor base de R$ $base: mensalidade de R$ $mensalidade.";
+})->where('valor', '[0-9]+(\.[0-9]+)?');
+
+Route::get('/manutencao', function () {
+    return response('Sistema em manutenção', 503);
+});
+
+Route::redirect('/inicio', '/', 302);
